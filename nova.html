@@ -1,0 +1,1266 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kalinichenko</title>
+<meta name="description" content="Margarida Kalinichenko — produção e realização.">
+<meta property="og:title" content="Kalinichenko">
+<meta property="og:description" content="Produção · Realização">
+<meta property="og:image" content="media/fundo-2-poster.jpg">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;1,400&family=Barlow+Condensed:wght@500;600&family=Roboto:ital,wght@0,400;0,500;1,400&family=Roboto+Condensed:wght@500;600&display=swap">
+<style>
+/* Layout: one black, single-theme system for every page. Home = the dance video and the giant surname.
+   Inner pages reuse that voice: a condensed display title, small uppercase Barlow for everything else,
+   main work as 16:9 rectangles, crew credits as a ruled table. */
+:root {
+  --bg: #000;
+  --fg: #f2f2f2;
+  --dim: #8a8a8a;
+  --rule: #f2f2f2;
+  --rule-soft: #2c2c2c;
+  --card: #111;
+  --sans: "Barlow", "Roboto", "Helvetica Neue", Arial, sans-serif;   /* Roboto only for Cyrillic (RU) */
+  --cond: "Barlow Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); overflow-x: clip; max-width: 100%; }
+body {
+  color: var(--fg); font-family: var(--sans); font-size: 13px; line-height: 1.4;
+  text-transform: uppercase; letter-spacing: .02em;
+  padding-inline: clamp(16px, 4.5vw, 64px); padding-block: 0 40px;
+}
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 1px solid var(--fg); outline-offset: 3px; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-transform: inherit; letter-spacing: inherit; }
+.layer { position: relative; z-index: 1; }
+
+/* header on inner pages: the surname as a small wordmark, sections on the right */
+header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 3; background: var(--bg);
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px 24px; flex-wrap: wrap;
+  padding-block: 28px 20px;
+  box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax);   /* header band spans the full width */
+}
+.brand { font-family: var(--cond); font-weight: 600; font-size: clamp(22px, 2.4vw, 30px); line-height: 1; letter-spacing: 0; }
+header nav { display: flex; gap: 8px clamp(14px, 2.4vw, 28px); flex-wrap: wrap; }
+header nav a { color: var(--fg); opacity: .38; transition: opacity .2s; }
+header nav a:hover { opacity: .7; }
+header nav a[aria-current="page"] { opacity: 1; font-weight: 500; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.page:has(> h1.sr-only) { padding-top: clamp(8px, 2vw, 24px); }
+/* phone / tablet header: KALI + Sobre on the first line, the departments on the second */
+@media (max-width: 899px) {
+  header { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "brand extra" "depts depts"; row-gap: 14px; padding-block: 20px 14px; }
+  header .brand { grid-area: brand; } header .extra { grid-area: extra; } header .depts { grid-area: depts; gap: 8px 22px; }
+}
+/* phone / tablet tables: each row stacks (number · title · year, then role · format underneath), nothing hidden */
+@media (max-width: 899px) {
+  .credits .tbl, .credits .tbl table, .credits .tbl tbody { display: block; width: 100%; min-width: 0 !important; overflow: visible; }
+  .tbl colgroup { display: none; }
+  .tbl tbody tr { display: grid; grid-template-columns: 2.4em minmax(0, 1fr) auto; grid-template-areas: "n t y" ". r f";
+    column-gap: 10px; row-gap: 4px; padding: 12px 0 11px; border-top: 1px solid var(--rule); cursor: pointer; }
+  .tbl tbody tr:last-child { border-bottom: 1px solid var(--rule); }
+  .tbl td { border: 0 !important; padding: 0 !important; }
+  .tbl td.n { grid-area: n; color: var(--dim); }
+  .tbl td:nth-child(2) { grid-area: t; }
+  .tbl td.y { grid-area: y; width: auto; justify-self: end; text-align: right; }
+  .tbl td:nth-child(3) { grid-area: r; color: var(--dim); font-size: .92em; }
+  .tbl td:nth-child(4) { grid-area: f; color: var(--dim); font-size: .92em; text-align: right; }
+  .tbl tbody tr.no-open { cursor: default; }
+  .tbl tbody tr { transition: opacity .4s; }
+  body.peeking .layer > header { background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); }
+  body.peeking .page .slides { opacity: 0; }   /* phones: the previous project (Pirouetts) disappears while the list is showing */
+  .credits.peeking tbody tr { opacity: .35; }
+  .credits.peeking tbody tr.on { opacity: 1; }
+}
+@media (min-width: 900px) {
+  header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline; }
+  header .extra { justify-self: end; }
+}
+/* home: full-screen dance video behind the name */
+.garden { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; display: block;
+  object-fit: cover; max-width: none; background: #0b0807; }
+
+.home-video {
+  position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 50%; background: #0e3a44; max-width: none;
+}
+.home-shade { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 55%, rgba(0,0,0,.45) 100%); }
+.home {
+  position: relative; z-index: 1; min-height: calc(100svh - 140px);
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.surname {
+  font-family: var(--cond); font-weight: 600; font-size: clamp(3.4rem, 16.4vw, 17rem);
+  line-height: .8; letter-spacing: -.005em; margin: 0; overflow-wrap: anywhere;
+}
+.home-links { display: flex; justify-content: flex-end; margin-top: 18px; }
+.seework { position: relative; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.seework > button:hover, .seework a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.seework > button[aria-expanded="true"] { text-decoration: underline; text-underline-offset: 4px; }
+/* "Ver trabalho" chooser: background blurs, three options stacked in the centre */
+.garden { transition: filter .6s ease, transform .6s ease; }
+body.choosing .garden { filter: blur(16px) brightness(.55); transform: scale(1.06); }
+.namebox { transition: opacity .4s ease, filter .4s ease; }
+body.choosing .namebox { opacity: 0; filter: blur(6px); pointer-events: none; }
+.choose {
+  position: fixed; inset: 0; z-index: 4; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 48px;
+  animation: chooseIn .45s ease both;
+}
+.choose ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.choose ul a { font-size: clamp(18px, 2.2vw, 26px); letter-spacing: .08em; opacity: .85; transition: opacity .2s; }
+.choose ul a:hover, .choose ul a:focus-visible { opacity: 1; text-decoration: underline; text-underline-offset: 6px; }
+.choose-q { margin: 0 0 -26px; color: var(--dim); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+.choose-close { color: var(--dim); font-size: 11px; letter-spacing: .1em; }
+.choose-close:hover { color: var(--fg); }
+@keyframes chooseIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .garden, .namebox { transition: none; } .choose { animation: none; } }
+.namebox { width: fit-content; max-width: 100%; margin-inline: auto; }
+.home .surname { text-align: left; }
+.home-line { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-top: 14px; }
+.home-roles { margin: 0; text-align: left; display: none; }
+.home-line { justify-content: flex-end; }
+body.is-home .brand, body.is-home header nav { display: none; }
+body.is-home footer, body.is-home header { display: none; }
+/* home is exactly one screen tall: no scrolling, nothing wider than the screen */
+html:has(body.is-home), body.is-home { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body.is-home { padding-block: 0; }
+body.is-home .home {
+  height: calc(100svh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  min-height: 0; padding-block: 0 clamp(24px, 6svh, 56px); box-sizing: border-box;
+}
+body.is-home .surname { white-space: nowrap; overflow-wrap: normal; }
+@media (max-width: 600px) {
+  .home-line { flex-direction: column; align-items: stretch; gap: 12px; }
+  .home-line .seework { align-self: flex-end; }
+  .home-roles { font-size: 12px; }
+}
+
+/* inner pages */
+.page { padding-top: clamp(24px, 5vw, 64px); }
+.page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap;
+  padding-bottom: clamp(24px, 3vw, 40px); }
+.page-head h1 { font-family: var(--cond); font-weight: 600; font-size: clamp(3rem, 10vw, 9rem); line-height: .8; margin: 0; letter-spacing: -.005em; }
+.page-head .count { color: var(--dim); font-variant-numeric: tabular-nums; }
+
+/* main work: rectangles */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 36px 20px; }
+.card { display: grid; gap: 10px; min-width: 0; }
+.frame { position: relative; aspect-ratio: 16 / 9; max-width: 100%; background: var(--card); overflow: hidden; }
+.frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.card:hover .frame img { transform: scale(1.03); }
+.frame .ph { position: absolute; inset: 0; display: grid; place-items: center; padding: 12px;
+  font-family: var(--cond); font-weight: 600; font-size: clamp(28px, 3.4vw, 44px); line-height: .9; text-align: center;
+  color: #262626; text-wrap: balance; }
+.card .meta { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.card .t { font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
+.card .y { color: var(--dim); font-variant-numeric: tabular-nums; }
+.card .sub { color: var(--dim); margin-top: -6px; }
+
+/* full-screen projects (Realização): each one fills the screen below the header */
+.slides { margin-inline: calc(-1 * clamp(16px, 4.5vw, 64px)); display: grid; gap: 4px; }
+.page:has(.slides) { padding-top: 0; }
+.slide { position: relative; height: calc(100svh - var(--hh, 76px) - env(safe-area-inset-top, 0px)); min-height: 320px;
+  overflow: hidden; background: var(--card); scroll-margin-top: var(--hh, 76px); }
+.slide img, .slide video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; }
+.slide .ph { position: absolute; inset: 0; background: radial-gradient(90% 80% at 30% 40%, #1d1a19 0%, #0b0a0a 70%, #050505 100%); }
+.slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.6) 0%, rgba(0,0,0,0) 40%); pointer-events: none; }
+.slide .laurel, .frame .laurel { position: absolute; z-index: 1; inset: auto; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: clamp(288px, 29vw, 486px); height: auto; object-fit: contain; opacity: .92; filter: drop-shadow(0 1px 8px rgba(0,0,0,.5)); pointer-events: none; }
+.frame .laurel.sm { width: clamp(150px, 54%, 270px); }
+.card:hover .frame .laurel { transform: translate(-50%, -50%); }
+.slide-tag { position: absolute; z-index: 1; top: clamp(20px, 3.4vw, 44px); right: clamp(16px, 4.5vw, 64px); opacity: .5; letter-spacing: .1em; }
+.slide-note { position: absolute; z-index: 1; top: clamp(20px, 3.4vw, 44px); right: clamp(16px, 4.5vw, 64px);
+  display: flex; flex-direction: column; align-items: flex-end; gap: 8px; text-align: right; }
+.slide-note span { opacity: .6; letter-spacing: .08em; }
+.slide-note a, .slide-note button { opacity: .9; } .slide-note a:hover, .slide-note button:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+.slide-tag.sm { top: 10px; right: 12px; font-size: 11px; }
+/* panel = two rows: free space on top (the laurel sits centred in it), caption at the bottom */
+.slide { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.slide-cap { position: relative; z-index: 1; grid-row: 2; margin: 0 clamp(16px, 4.5vw, 64px) clamp(20px, 4vw, 48px); }
+.slide .laurel { position: relative; grid-row: 1; place-self: center; top: auto; left: auto; transform: none;
+  width: clamp(250px, 25vw, 420px); max-height: 80%; }
+.slide-cap h2 { font-family: var(--cond); font-weight: 600; font-size: clamp(3rem, 9vw, 9rem); line-height: .82; margin: 0 0 14px; }
+.slide-cap p { margin: 0; display: flex; justify-content: space-between; gap: 16px; }
+.slide-cap p { align-items: baseline; }
+/* "Ver mais" floats above the year, so the caption line keeps its original spacing under the title */
+.slide-cap .yr-col { position: relative; }
+.slide-cap .yr-col .more { position: absolute; right: 0; bottom: calc(100% + 8px); white-space: nowrap; }
+.slide-cap .yr { font-variant-numeric: tabular-nums; }
+.slide-cap .more { opacity: .85; transition: opacity .2s; }
+.slide-cap .more:hover, .slide-cap .more:focus-visible { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+/* project page opened from "Ver mais" */
+.proj { position: fixed; inset: 0; z-index: 20; background: var(--bg); overflow-y: auto;
+  padding: calc(env(safe-area-inset-top, 0px) + 28px) clamp(16px, 4.5vw, 64px) 64px; animation: chooseIn .35s ease both; }
+.proj:not([hidden]) { display: flex; flex-direction: column; padding-bottom: 28px; }
+.proj > * { flex-shrink: 0; }   /* nothing gets squashed when the page is taller than the screen */
+.proj .proj-foot { margin-top: auto; padding-top: 64px; display: flex !important; }   /* shown on every page, also Realização */
+.proj-bar { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.proj-bar button { color: var(--dim); } .proj-bar button:hover { color: var(--fg); }
+.proj .meta .fest { margin-left: auto; text-align: right; color: var(--fg); opacity: .6; letter-spacing: .08em; }
+.proj h2 { font-family: var(--cond); font-weight: 600; font-size: clamp(3rem, 9vw, 8rem); line-height: .85; margin: 24px 0 12px; }
+.proj .meta { color: var(--dim); display: flex; gap: 8px 24px; flex-wrap: wrap; margin-bottom: 28px; }
+.proj .media { position: relative; aspect-ratio: 16 / 9; max-width: 100%; background: var(--card); }
+.proj .media.ig { aspect-ratio: auto; width: min(100%, 420px); height: min(78svh, 760px); margin-inline: auto; background: #fff; border-radius: 4px; overflow: hidden; }
+.proj .media.igs { aspect-ratio: auto; background: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+/* each reel cell shows only the account bar + the video (height set in JS), with the bar darkened */
+.proj .media.igs .igc { position: relative; overflow: hidden; background: #000; height: 600px; }
+.proj .media.igs .igc iframe { position: absolute !important; inset: 0 auto auto 0 !important; width: 100%; height: calc(100% + 600px) !important; border: 0; }
+.proj .media.igs .igc::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 55px; z-index: 2; pointer-events: none;
+  -webkit-backdrop-filter: invert(1) hue-rotate(180deg); backdrop-filter: invert(1) hue-rotate(180deg); }
+/* igWide: a landscape Instagram reel shown large, cropped to the account bar + the video (no white card below) */
+.proj .media.ig.igw { width: min(100%, calc((100svh - 300px) * 16 / 9)); height: auto; margin-inline: auto; background: #000; border-radius: 0; }
+/* dark Instagram bar: invert only the account strip on top (the video is untouched) */
+.proj .media.igw::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 55px; z-index: 2; pointer-events: none;
+  -webkit-backdrop-filter: invert(1) hue-rotate(180deg); backdrop-filter: invert(1) hue-rotate(180deg); }
+.proj .media iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.proj .media video, .proj .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.proj .note { color: #555; margin-top: 18px; }
+.proj-credit { display: flex; justify-content: space-between; gap: 8px 32px; margin-top: 18px; color: var(--dim); letter-spacing: .06em; }
+.proj-credit span:last-child { text-align: right; }
+@media (max-width: 700px) { .proj-credit { flex-direction: column; font-size: 11px; margin-top: 14px; } .proj-credit span:last-child { text-align: left; } }
+.proj .media .watch { position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; justify-items: center; gap: 14px;
+  background: rgba(0,0,0,.35); transition: background .3s; letter-spacing: .08em; }
+.proj .media .watch:hover { background: rgba(0,0,0,.5); }
+.proj .media .watch .play { width: 0; height: 0; border-style: solid; border-width: 18px 0 18px 30px; border-color: transparent transparent transparent var(--fg); }
+body.proj-on { overflow: hidden; }
+html:has(#realizacao:not([hidden])) { scroll-snap-type: y mandatory; }
+body:has(#realizacao:not([hidden])) { padding-bottom: 0; }
+.slide, .slides + .credits { scroll-snap-stop: always; }
+/* after the full-screen projects, the crew list gets a full screen of its own */
+.slides + .credits { margin-top: 4px; min-height: calc(100svh - var(--hh, 76px) - env(safe-area-inset-top, 0px));
+  padding-block: clamp(32px, 6vh, 72px); scroll-snap-align: start; scroll-margin-top: var(--hh, 76px); align-content: start; }
+.slide { scroll-snap-align: start; }
+
+.soon-space { height: calc(100svh - 258px); }   /* keeps the footer at the bottom of the screen */
+.soon { position: fixed; inset: 0; pointer-events: none; display: grid; place-items: center; font-family: var(--cond); font-weight: 600; font-size: clamp(2.4rem, 7vw, 6rem); opacity: .35; letter-spacing: .02em; }
+/* Montagem showreel: one full-screen player */
+.page:has(.reel) { padding-top: 0; }
+.reel { position: relative; margin-inline: calc(-1 * clamp(16px, 4.5vw, 64px));
+  height: calc(100svh - var(--hh, 76px) - env(safe-area-inset-top, 0px)); min-height: 360px; overflow: hidden; background: #000; }
+.reel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; }
+.reel-ph { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(90% 80% at 30% 40%, #1d1a19 0%, #0b0a0a 70%, #050505 100%); }
+.reel-ph span { font-family: var(--cond); font-weight: 600; font-size: clamp(3rem, 12vw, 11rem); line-height: .85; color: rgba(255,255,255,.06); text-align: center; padding: 0 6vw; text-wrap: balance; }
+.reel-ph small { color: #555; font-size: 11px; letter-spacing: .1em; }
+.reel::after { content: ""; position: absolute; inset: 0; pointer-events: none; transition: background .4s;
+  background: linear-gradient(to top, rgba(0,0,0,.65) 0%, rgba(0,0,0,0) 38%); }
+.reel.paused::after { background: linear-gradient(to top, rgba(0,0,0,.75) 0%, rgba(0,0,0,.35) 60%, rgba(0,0,0,.35) 100%); }
+.reel-hit { position: absolute; inset: 0; z-index: 1; cursor: pointer; }
+.reel-state { position: absolute; z-index: 2; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none;
+  letter-spacing: .14em; opacity: 0; transition: opacity .3s; }
+.reel.paused .reel-state { opacity: .9; }
+.reel-top { position: absolute; z-index: 2; top: clamp(20px, 3.4vw, 44px); left: clamp(16px, 4.5vw, 64px); right: clamp(16px, 4.5vw, 64px);
+  display: flex; justify-content: space-between; gap: 16px; }
+.reel-count { opacity: .6; font-variant-numeric: tabular-nums; }
+.reel-top button { opacity: .7; } .reel-top button:hover { opacity: 1; }
+.reel-cap { position: absolute; z-index: 2; left: clamp(16px, 4.5vw, 64px); right: clamp(16px, 4.5vw, 64px); bottom: clamp(40px, 5vw, 64px);
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: nowrap; pointer-events: none; }
+.reel-cap h2, .slide-cap h2, .proj h2 { white-space: nowrap; }
+.reel-cap-l { min-width: 0; flex: 1 1 0; overflow: hidden; }
+.reel-btns { flex: none; }
+.reel-cap h2 { font-family: var(--cond); font-weight: 600; font-size: clamp(2.6rem, 8vw, 8rem); line-height: .82; margin: 0 0 14px; }
+.reel-cap p { margin: 0; }
+.reel-btns { display: flex; gap: 20px; pointer-events: auto; }
+.reel-btns a, .reel-btns button { opacity: .85; } .reel-btns a:hover, .reel-btns button:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+.reel-bar { position: absolute; z-index: 2; left: clamp(16px, 4.5vw, 64px); right: clamp(16px, 4.5vw, 64px); bottom: clamp(16px, 2vw, 26px);
+  display: flex; gap: 4px; }
+.reel-bar .seg { flex: 1; height: 14px; display: flex; align-items: center; cursor: pointer; }
+.reel-bar .seg::before { content: ""; }
+.reel-bar .seg { position: relative; }
+.reel-bar .seg i { position: absolute; left: 0; top: 50%; height: 2px; margin-top: -1px; width: 0; background: var(--fg); }
+.reel-bar .seg { background: linear-gradient(rgba(255,255,255,.25), rgba(255,255,255,.25)) center / 100% 2px no-repeat; }
+.reel-bar .seg:hover { background-size: 100% 4px; }
+.reel-bar .seg.done i { width: 100%; }
+
+/* crew credits: ruled table */
+.sr-only + .credits { margin-top: clamp(24px, 4vw, 56px); }
+.credits { margin-top: clamp(72px, 10vw, 128px); position: relative; z-index: 2; }
+.credits h2 { font: inherit; color: var(--dim); margin: 0 0 12px; }
+
+@media (min-width: 900px) {
+  /* like the cinematographer index: label on the left, the ruled list on the right */
+  .credits { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 32px; align-items: start; }
+  /* compact list on the right side */
+  .credits .tbl td { font-size: 13.5px; letter-spacing: .03em; padding: 9px 12px 8px 0; }
+  /* the table sits in the middle of the screen */
+  .sr-only + .credits, .slides + .credits { min-height: calc(100svh - var(--hh, 76px) - env(safe-area-inset-top, 0px) - 120px);
+    align-content: center; align-items: center; margin-top: 0; }
+  .slides + .credits { min-height: calc(100svh - var(--hh, 76px) - env(safe-area-inset-top, 0px)); }
+  .credits-side { position: static; }
+  .tbl table { table-layout: fixed; }
+  .tbl th, .tbl td { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tbl col.c-n { width: 5%; } .tbl col.c-r { width: 31%; } .tbl col.c-d { width: 19%; } .tbl col.c-y { width: 6%; }
+  .tbl td:nth-child(3) { overflow: visible; text-overflow: clip; }
+  .credits-side { position: sticky; top: 110px; }
+  .tbl table { min-width: 0; }
+  .tbl tbody tr { cursor: pointer; transition: opacity .25s; }
+  .tbl tbody tr.no-open { cursor: default; }
+  .credits.peeking tbody tr { opacity: .35; }
+  .credits.peeking tbody tr.on { opacity: 1; }
+}
+@media (min-width: 1200px) { .credits { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) !important; } }
+/* tableNarrow: no label, a slightly narrower list on the right */
+@media (min-width: 900px) {
+  .credits.narrow { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) !important; }
+  .credits.narrow .tbl table { table-layout: auto; }
+  .credits.narrow .tbl col { width: auto !important; }
+  .credits.narrow .tbl td { font-size: 12.5px; overflow: visible; text-overflow: clip; padding-right: 16px; }
+  .credits.narrow .tbl td.y { padding-right: 0; }
+  .credits.narrow .tbl td:nth-child(2), .credits.narrow .tbl td:nth-child(3) { white-space: normal; }   /* long names wrap instead of pushing the year out */
+}
+@media (min-width: 1200px) { .credits.narrow { grid-template-columns: minmax(0, 9fr) minmax(0, 11fr) !important; } }
+/* Realização: the footer sits at the bottom of the same screen as the list */
+body:has(#realizacao:not([hidden])) .layer > footer { margin-top: 0; padding-bottom: 24px; scroll-snap-align: end; }
+html body #realizacao .slides + .credits { min-height: calc(100svh - var(--hh, 76px) - env(safe-area-inset-top, 0px) - 46px); }
+/* Produção: the whole page fits one screen, list in the middle, footer at the bottom, no scrolling */
+body:has(#producao:not([hidden])) { padding-bottom: 0; }
+body:has(#producao:not([hidden])) .layer { min-height: 100svh; display: flex; flex-direction: column; }
+body:has(#producao:not([hidden])) .layer > main { flex: 1; display: flex; flex-direction: column; }
+body:has(#producao:not([hidden])) #producao { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-top: 0; }
+html body #producao .credits { min-height: 0; margin-block: 24px; }
+body:has(#producao:not([hidden])) .layer > footer { margin-top: 0; padding-bottom: 24px; }
+@media (max-width: 899px) and (max-height: 700px) {   /* small phones: tighter rows so it still fits */
+  html body #producao .credits { margin-block: 12px; }
+  #producao .tbl tbody tr { padding: 5px 0 4px; row-gap: 1px; }
+  body:has(#producao:not([hidden])) .layer > header { padding-block: 14px 8px; row-gap: 10px; }
+  body:has(#producao:not([hidden])) .layer > footer { padding-bottom: 14px; }
+}
+/* montagem (same as Produção): the whole page fits one screen, list in the middle, footer at the bottom, no scrolling */
+body:has(#montagem:not([hidden])) { padding-bottom: 0; }
+body:has(#montagem:not([hidden])) .layer { min-height: 100svh; display: flex; flex-direction: column; }
+body:has(#montagem:not([hidden])) .layer > main { flex: 1; display: flex; flex-direction: column; }
+body:has(#montagem:not([hidden])) #montagem { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-top: 0; }
+html body #montagem .credits { min-height: 0; margin-block: 24px; }
+body:has(#montagem:not([hidden])) .layer > footer { margin-top: 0; padding-bottom: 24px; }
+@media (max-width: 899px) and (max-height: 700px) {   /* small phones: tighter rows so it still fits */
+  html body #montagem .credits { margin-block: 12px; }
+  #montagem .tbl tbody tr { padding: 5px 0 4px; row-gap: 1px; }
+  body:has(#montagem:not([hidden])) .layer > header { padding-block: 14px 8px; row-gap: 10px; }
+  body:has(#montagem:not([hidden])) .layer > footer { padding-bottom: 14px; }
+}
+/* assistencia (same as Produção): the whole page fits one screen, list in the middle, footer at the bottom, no scrolling */
+body:has(#assistencia:not([hidden])) { padding-bottom: 0; }
+body:has(#assistencia:not([hidden])) .layer { min-height: 100svh; display: flex; flex-direction: column; }
+body:has(#assistencia:not([hidden])) .layer > main { flex: 1; display: flex; flex-direction: column; }
+body:has(#assistencia:not([hidden])) #assistencia { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-top: 0; }
+html body #assistencia .credits { min-height: 0; margin-block: 24px; }
+body:has(#assistencia:not([hidden])) .layer > footer { margin-top: 0; padding-bottom: 24px; }
+@media (max-width: 899px) and (max-height: 700px) {   /* small phones: tighter rows so it still fits */
+  html body #assistencia .credits { margin-block: 12px; }
+  #assistencia .tbl tbody tr { padding: 5px 0 4px; row-gap: 1px; }
+  body:has(#assistencia:not([hidden])) .layer > header { padding-block: 14px 8px; row-gap: 10px; }
+  body:has(#assistencia:not([hidden])) .layer > footer { padding-bottom: 14px; }
+}
+/* full-screen moment from the project behind the list (desktop hover) */
+.peek { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .4s ease; background: #000; }
+.peek.on { opacity: 1; }
+/* hover label in the top-left corner (p.peekLabel) */
+.peek-label { position: absolute; z-index: 1; top: 50%; transform: translateY(-50%); left: clamp(16px, 4.5vw, 64px); letter-spacing: .08em; opacity: .85; }
+.peek video, .peek img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; }
+.peek .ph { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 6vw;
+  background: radial-gradient(80% 70% at 35% 45%, #2a2320 0%, #0e0c0b 65%, #000 100%);
+  font-family: var(--cond); font-weight: 600; font-size: clamp(4rem, 12vw, 12rem); line-height: .85; text-align: center;
+  color: rgba(255,255,255,.07); text-wrap: balance; }
+.peek .ph small { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); font-family: var(--sans); font-weight: 400;
+  font-size: 11px; letter-spacing: .04em; color: #555; white-space: nowrap; }
+.peek::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.15), rgba(0,0,0,.55)); }
+body.peeking header { background: transparent; box-shadow: none; }
+body.peeking .cards, body.peeking .slides { opacity: .08; transition: opacity .4s; }
+.slides { transition: opacity .4s; }
+.cards { transition: opacity .4s; }
+.tbl { overflow-x: auto; }
+.tbl table { width: 100%; border-collapse: collapse; min-width: 560px; }
+.tbl th { font-weight: 400; text-align: left; color: var(--dim); padding: 0 12px 8px 0; }
+.tbl td { padding: 9px 12px 8px 0; border-top: 1px solid var(--rule); vertical-align: baseline; }
+.tbl tr:last-child td { border-bottom: 1px solid var(--rule); }
+.tbl .n, .tbl .y { font-variant-numeric: tabular-nums; width: 3.5em; }
+.tbl .y { text-align: right; padding-right: 0; }
+.tbl th.y { padding-right: 0; }
+
+/* oficina & sobre */
+.prose { text-transform: none; letter-spacing: 0; font-size: 16px; line-height: 1.55; max-width: 38rem; margin: 0 0 40px; }
+.prose p { margin: 0 0 1em; }
+.prose .note { color: var(--dim); font-size: 14px; }
+.art { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 36px 20px; }
+.art figure { margin: 0; display: grid; gap: 10px; }
+.art img { display: block; width: 100%; height: auto; aspect-ratio: 860 / 1222; object-fit: cover; }
+.art .slot { aspect-ratio: 860 / 1222; max-width: 100%; border: 1px dashed var(--rule-soft); }
+.art figcaption { display: flex; justify-content: space-between; gap: 12px; }
+.art figcaption span:last-child { color: var(--dim); }
+.contact { display: grid; gap: 18px; }
+.contact dt { color: var(--dim); }
+.contact dd { margin: 4px 0 0; display: flex; gap: 14px; flex-wrap: wrap; align-items: baseline; overflow-wrap: anywhere; }
+.copy { color: var(--dim); text-decoration: underline; text-underline-offset: 3px; }
+.copy:hover { color: var(--fg); }
+
+/* for fun: looser, two staggered columns of moving rectangles */
+.ff-cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 1.6vw, 22px); align-items: start; }
+.ff-col { display: grid; gap: clamp(8px, 1.6vw, 22px); min-width: 0; }
+.ff-col-b { padding-top: clamp(40px, 14vw, 200px); }
+.ff-tile { position: relative; display: block; width: 100%; max-width: 100%; overflow: hidden; background: var(--card);
+  transform: rotate(var(--tilt, 0deg)); transition: transform .5s ease; padding: 0; }
+.ff-tile:hover, .ff-tile:focus-visible { transform: rotate(0deg) scale(1.015); }
+.ff-tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ff-name { position: absolute; left: 12px; bottom: 10px; opacity: 0; transition: opacity .3s; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+.ff-tile:hover .ff-name, .ff-tile:focus-visible .ff-name { opacity: 1; }
+.ff-slot { border: 1px dashed var(--rule-soft); background: transparent; display: grid; place-items: center; }
+.ff-slot span { color: #3a3a3a; font-size: 11px; }
+.ff-open { position: fixed; inset: 0; z-index: 10; background: var(--bg); overflow-y: auto;
+  padding: calc(env(safe-area-inset-top, 0px) + 28px) clamp(16px, 4.5vw, 64px) 64px; animation: chooseIn .4s ease both; }
+.ff-bar { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+.ff-bar span { font-family: var(--cond); font-weight: 600; font-size: clamp(2.6rem, 8vw, 6rem); line-height: .85; }
+.ff-bar button { color: var(--dim); } .ff-bar button:hover { color: var(--fg); }
+.ff-sub { color: var(--dim); margin: 12px 0 32px; }
+.ff-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: clamp(8px, 1.6vw, 22px); align-items: start; }
+.ff-gallery img { display: block; width: 100%; height: auto; }
+.ff-gallery img:first-child { grid-row: span 2; }
+body.ff-locked { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .ff-tile { transform: none; transition: none; } }
+
+.prose { max-width: 62ch; text-transform: none; letter-spacing: 0; font-size: clamp(15px, 1.25vw, 17px); line-height: 1.6; }
+.prose p { margin: 0 0 1.1em; }
+.prose .motto { margin-top: 2em; }
+/* Sobre: loose, slightly disordered photo collage (each photo sets --c column, --y drop, --m mobile column) */
+.scatter { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2vw; row-gap: 0; align-items: start; margin-top: clamp(80px, 10vw, 140px); padding-bottom: 9vw; }
+.scatter > * { grid-column: var(--c); margin-top: var(--y, 0); width: 100%; height: auto; display: block; position: relative; will-change: transform; margin-bottom: -9vw; }   /* negative bottom: rows ride over each other */
+.scatter > :nth-child(3n) { z-index: 2; } .scatter > :nth-child(3n+1) { z-index: 1; }
+@media (max-width: 700px) { .scatter { row-gap: 18px; column-gap: 0; } .scatter > * { grid-column: var(--m); margin-top: 0; margin-bottom: -6vw; } .scatter { padding-bottom: 6vw; } }
+/* desktop: Margarida's own arrangement (x, y, width in % of the collage width; y can be negative = beside the text) */
+@media (min-width: 900px) {
+  .scatter { display: block; position: relative; container-type: inline-size; padding-bottom: 0; }
+  #sobre .prose { max-width: min(62ch, 46%); }
+  .scatter::before { content: ""; display: block; padding-top: 137.08%; }
+  .scatter > *:nth-child(n) { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--yy) * 1cqw); width: calc(var(--w) * 1%); margin: 0 !important; z-index: var(--z, 1); }
+}
+/* layout editor (?editar) */
+body.editing .scatter { display: block; position: relative; z-index: 1; padding: 0; }   /* own layer: photos stay under the menu */
+body.editing .scatter > * { position: absolute; margin: 0 !important; transform: none !important; touch-action: none; user-select: none; outline: 1px dashed rgba(255,255,255,.35); }
+body.editing .scatter > *:hover { outline: 1px solid #fff; }
+body.editing .scatter > .ed-sel { outline: 2px solid #fff; outline-offset: 2px; }
+.ed-bar { position: fixed; z-index: 50; left: 50%; bottom: 16px; transform: translateX(-50%); display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+  background: rgba(20,20,20,.92); border: 1px solid #333; padding: 10px 14px; border-radius: 6px; max-width: calc(100vw - 32px); }
+.ed-bar span { color: var(--dim); } .ed-bar button { border: 1px solid #555; padding: 6px 10px; border-radius: 4px; } .ed-bar button:hover { border-color: #fff; }
+/* EN / PT / RU pill on the home page, top-right */
+.lang { position: fixed; z-index: 5; top: calc(env(safe-area-inset-top, 0px) + 22px); right: clamp(16px, 4.5vw, 64px);
+  display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: transparent;
+  }
+.lang button { padding: 7px 14px 6px; border-radius: 999px; font-size: 12px; letter-spacing: .14em; color: #e9e9e4; text-shadow: 0 1px 6px rgba(0,0,0,.45); transition: background .25s, color .25s; }
+@media (hover: hover) { .lang button:hover { background: rgba(255,255,255,.08); } }
+.lang button[aria-pressed="true"] { background: #f2f2f2; color: #000; text-shadow: none; }
+body:not(.is-home) .lang, body.choosing .lang { display: none; }
+footer { margin-top: 112px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--dim); font-size: 11px; }
+@media (prefers-reduced-motion: reduce) { .frame img { transition: none; } }
+</style>
+
+<video class="garden" id="garden" src="media/fundo-2.mp4" poster="media/fundo-2-poster.jpg" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto" aria-hidden="true"></video>
+
+<div class="peek" id="peek" aria-hidden="true"></div>
+<div class="proj" id="proj" role="dialog" aria-modal="true" aria-labelledby="proj-t" hidden>
+  <div class="proj-bar"><span class="brand" aria-hidden="true" style="visibility:hidden">KALI</span><button type="button" id="proj-close">Fechar</button></div>
+  <h2 id="proj-t"></h2>
+  <div class="meta" id="proj-meta"></div>
+  <div class="media" id="proj-media"></div>
+  <div class="proj-credit" id="proj-credit" hidden><span id="proj-cl"></span><span id="proj-cr"></span></div>
+  <p class="note" id="proj-note">Sinopse, ficha técnica e link para o filme por adicionar</p>
+  <footer class="proj-foot"><span>© 2026 Margarida Kalinichenko</span><span>Lisboa</span></footer>
+</div>
+<div class="layer">
+  <header>
+    <a class="brand" href="#inicio" aria-label="Kalinichenko, início">KALI</a>
+    <nav class="depts" aria-label="Departamentos">
+      <a href="#producao">Produção</a>
+      <a href="#realizacao">Realização</a>
+      <a href="#assistencia">Assistência</a>
+      <a href="#montagem">Montagem</a>
+    </nav>
+    <nav class="extra" aria-label="Mais">
+      <!-- For fun hidden for now: restore this link and remove HIDE_FORFUN below -->
+      <a href="#sobre">Sobre</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="home" id="inicio" data-view aria-label="Início">
+      <div class="namebox">
+        <h1 class="surname">KALINICHENKO</h1>
+        <div class="home-line">
+        <p class="home-roles">Produção · Realização</p>
+        <div class="seework">
+          <button type="button" id="seework" aria-expanded="false" aria-controls="seework-menu">Ver trabalho →</button>
+        </div>
+        </div>
+      </div>
+      <div class="choose" id="seework-menu" role="dialog" aria-modal="true" aria-label="Escolher área de trabalho" hidden>
+        <p class="choose-q">À procura de…</p>
+        <ul>
+          <li><a href="#realizacao">Realizadora</a></li>
+          <li><a href="#assistencia">1.ª Assistente de Realização</a></li>
+          <li><a href="#producao">Produtora</a></li>
+          <li><a href="#montagem">Montadora</a></li>
+        </ul>
+        <button type="button" class="choose-close" id="seework-close">Fechar</button>
+      </div>
+    </section>
+
+    <section class="page" id="producao" data-view aria-labelledby="h-prod"></section>
+    <section class="page" id="montagem" data-view aria-labelledby="h-mont"></section>
+    <section class="page" id="realizacao" data-view aria-labelledby="h-real"></section>
+    <section class="page" id="assistencia" data-view aria-labelledby="h-ar"></section>
+
+    <section class="page ff" id="forfun" data-view aria-labelledby="h-of">
+      <h1 class="sr-only" id="h-of">For fun</h1>
+      <div class="ff-cols" id="ff-cols"></div>
+      <div class="ff-open" id="ff-open" role="dialog" aria-modal="true" aria-labelledby="ff-title" hidden>
+        <div class="ff-bar"><span id="ff-title"></span><button type="button" id="ff-close">Fechar</button></div>
+        <p class="ff-sub" id="ff-sub"></p>
+        <div class="ff-gallery" id="ff-gallery"></div>
+      </div>
+    </section>
+
+    <section class="page" id="sobre" data-view aria-labelledby="h-sobre">
+      <div class="page-head"><h1 id="h-sobre">Sobre</h1></div>
+      <div class="prose">
+        <p>Olá, sou a Margarida Kalinichenko, mas toda a gente me chama Kali :)</p>
+        <p>Estudei Cinema e Artes dos Media na Universidade Lusófona de Lisboa. Produzo e realizo, entre o cinema e a publicidade. E o que mais gosto é de fazer as coisas acontecer, por mais difícil que sejam.</p>
+        <p>Sou perfeccionista, despachada e não consigo parar quieta até as coisas estarem resolvidas. Enquanto quem está à minha volta ainda está a perceber o que aconteceu, eu já estou a meio da solução, com o que estiver à mão. E o que não estiver, vou buscar. Adoro construir coisas com as minhas próprias mãos, e é algo que tenho trazido cada vez mais para o meu trabalho.</p>
+        <p>Em pequena não me deixaram ficar no ballet, por isso passei anos na natação artística, que continua a fazer parte da minha vida. Mas o ballet nunca me saiu da cabeça, e é por isso que o vão encontrando, aqui e ali, no meu trabalho.</p>
+        <p class="motto"><em>Tudo a seu tempo. Mas sempre dois passos à frente</em></p>
+      </div>
+      <dl class="contact">
+        <div><dt>Email</dt><dd><a id="mail" href="mailto:margaridakalinichenko@gmail.com">margaridakalinichenko@gmail.com</a><button class="copy" id="copy" type="button">Copiar</button></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/margarida.kalinichenko/" target="_blank" rel="noopener">@margarida.kalinichenko</a></dd></div>
+      </dl>
+      <div class="scatter" aria-label="Fotografias de rodagem">
+        <img src="media/sobre/01.jpg" alt="" loading="lazy" decoding="async" style="--c:2 / span 3;--m:1 / span 7;--y:0vw;--x:50.23;--yy:-70.81;--w:23.32;--z:40" data-speed="0.12">
+        <img src="media/sobre/12.jpg" alt="" loading="lazy" decoding="async" style="--c:7 / span 5;--m:1 / span 11;--y:6vw;--x:58;--yy:-8;--w:33.23;--z:61" data-speed="-0.08">
+        <img src="media/sobre/17.jpg" alt="" loading="lazy" decoding="async" style="--c:1 / span 4;--m:6 / span 7;--y:4vw;--x:76.52;--yy:-62.73;--w:22.79;--z:42" data-speed="0.22">
+        <img src="media/sobre/16.jpg" alt="" loading="lazy" decoding="async" style="--c:6 / span 6;--m:2 / span 11;--y:0vw;--x:50.38;--yy:-30.87;--w:37.12;--z:44" data-speed="0.04">
+        <img src="media/sobre/02.jpg" alt="" loading="lazy" decoding="async" style="--c:4 / span 3;--m:1 / span 7;--y:0vw;--x:38.03;--yy:8;--w:17;--z:46" data-speed="-0.12">
+        <img src="media/sobre/03.jpg" alt="" loading="lazy" decoding="async" style="--c:8 / span 5;--m:1 / span 11;--y:8vw;--x:71.11;--yy:120.88;--w:24.77;--z:102" data-speed="0.18">
+        <img src="media/sobre/04.jpg" alt="" loading="lazy" decoding="async" style="--c:1 / span 3;--m:6 / span 7;--y:8vw;--x:77.29;--yy:52.9;--w:17.84;--z:73" data-speed="0.0">
+        <img src="media/sobre/06.jpg" alt="" loading="lazy" decoding="async" style="--c:5 / span 6;--m:2 / span 11;--y:0vw;--x:1.98;--yy:33.99;--w:35.98;--z:3" data-speed="0.26">
+        <img src="media/sobre/08.jpg" alt="" loading="lazy" decoding="async" style="--c:3 / span 4;--m:1 / span 7;--y:0vw;--x:30.03;--yy:40.02;--w:14.63;--z:52" data-speed="-0.06">
+        <img src="media/sobre/05.jpg" alt="" loading="lazy" decoding="async" style="--c:8 / span 5;--m:1 / span 11;--y:5vw;--x:21.27;--yy:93.52;--w:33.99;--z:80" data-speed="0.14">
+        <img src="media/sobre/09.jpg" alt="" loading="lazy" decoding="async" style="--c:1 / span 3;--m:6 / span 7;--y:2vw;--x:45.5;--yy:107.24;--w:20.88;--z:91" data-speed="0.3">
+        <img src="media/sobre/13.jpg" alt="" loading="lazy" decoding="async" style="--c:6 / span 5;--m:2 / span 11;--y:10vw;--x:0.15;--yy:-6.1;--w:43.98;--z:45" data-speed="-0.1">
+        <img src="media/sobre/07.jpg" alt="" loading="lazy" decoding="async" style="--c:8 / span 5;--m:1 / span 11;--y:4vw;--x:7.55;--yy:114.94;--w:35.14;--z:104" data-speed="0.06">
+        <img src="media/sobre/11.jpg" alt="" loading="lazy" decoding="async" style="--c:2 / span 3;--m:6 / span 7;--y:6vw;--x:51.52;--yy:80.79;--w:13.03;--z:94" data-speed="-0.14">
+        <img src="media/sobre/14.jpg" alt="" loading="lazy" decoding="async" style="--c:6 / span 6;--m:2 / span 11;--y:0vw;--x:59.98;--yy:69.97;--w:35.98;--z:3" data-speed="0.24">
+        <img src="media/sobre/15.jpg" alt="" loading="lazy" decoding="async" style="--c:1 / span 4;--m:1 / span 7;--y:0vw;--x:81.86;--yy:2.36;--w:18.06;--z:67" data-speed="0.1">
+        <img src="media/sobre/18.jpg" alt="" loading="lazy" decoding="async" style="--c:7 / span 5;--m:1 / span 11;--y:6vw;--x:64.18;--yy:99.24;--w:33.99;--z:96" data-speed="-0.04">
+        <img src="media/sobre/20.jpg" alt="" loading="lazy" decoding="async" style="--c:2 / span 3;--m:1 / span 7;--y:2vw;--x:47.41;--yy:43.98;--w:18.67;--z:76" data-speed="0.16">
+        <img src="media/sobre/19.jpg" alt="" loading="lazy" decoding="async" style="--c:6 / span 6;--m:2 / span 11;--y:8vw;--x:12.2;--yy:63.95;--w:36.97;--z:55" data-speed="-0.08">
+        <img src="media/sobre/22.jpg" alt="" loading="lazy" decoding="async" style="--c:7 / span 5;--m:2 / span 11;--y:6vw;--x:56.02;--yy:25.99;--w:40.02;--z:68" data-speed="-0.12">
+        <video src="media/sobre/21.mp4" poster="media/sobre/21.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true" style="--c:4 / span 3;--m:6 / span 7;--y:0vw;--x:0.53;--yy:83.92;--w:18.6;--z:48" data-speed="0.2"></video>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>© 2026 Margarida Kalinichenko</span><span>Lisboa</span></footer>
+</div>
+<script>
+/* ---- Languages: PT (original), EN, RU. The choice lives in localStorage ("kali-lang") or ?lang=en|ru|pt.
+   Every visible Portuguese string is looked up in DICT; credits "Realizado por …" are translated by pattern. ---- */
+const LANGS = ["en", "pt", "ru"];
+const LANG = (() => {
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q && LANGS.includes(q)) { try { localStorage.setItem("kali-lang", q); } catch (e) {} return q; }
+  try { const s = localStorage.getItem("kali-lang"); if (LANGS.includes(s)) return s; } catch (e) {}
+  return "pt";
+})();
+document.documentElement.lang = LANG === "pt" ? "pt-PT" : LANG;
+const DICT = {
+  en: {
+    "Produção": "Production", "Realização": "Direction", "Montagem": "Editing", "Sobre": "About", "For fun": "For fun",
+    "Ver trabalho →": "See work →", "À procura de…": "Looking for…", "Realizadora": "Director", "1.ª Assistente de Realização": "1st AD", "Produtora": "Producer", "Montadora": "Editor", "Assistência": "Assistant director", "Fechar": "Close", "Lisboa": "Lisbon", "Início": "Home",
+    "Curta-metragem": "Short film", "Publicidade": "Advertising", "Videoclipe": "Music video", "Piloto de série": "Series pilot",
+    "Evento": "Event", "Documentário": "Documentary", "Retrato": "Portrait",
+    "Direção de arte": "Art direction", "Anotação": "Script supervision", "Assistência de realização": "Assistant director",
+    "Coordenação de produção": "Production coordination", "Produção & Showrunner": "Producer & Showrunner",
+    "Produtora da Equipa Audiovisual": "Audiovisual team producer", "Montagem & Legendagem": "Editing & Subtitling",
+    "Ver mais →": "See more →", "Ver trailer →": "Watch trailer →", "Ver trailer": "Watch trailer", "Ver filme": "Watch film",
+    "Em breve": "Coming soon", "Copiar": "Copy", "Copiado": "Copied", "Selecionado": "Selected", "Email": "Email",
+    "Atualmente no circuito de festivais": "Currently on the festival circuit",
+    "Atualmente em circuito de festivais": "Currently on the festival circuit",
+    "Com Lagosta Tranquina": "With Lagosta Tranquina",
+    "Sinopse, ficha técnica e link para o filme por adicionar": "Synopsis, credits and film link coming soon",
+    "Menção honrosa, Ensaio Nacional, 31.º Caminhos do Cinema Português, Coimbra 2025": "Honourable mention, National Essay, 31st Caminhos do Cinema Português, Coimbra 2025",
+    "Departamentos": "Departments", "Escolher área de trabalho": "Choose an area of work", "Fotografias de rodagem": "Behind-the-scenes photos",
+    "Olá, sou a Margarida Kalinichenko, mas toda a gente me chama Kali :)": "Hi, I'm Margarida Kalinichenko, but everyone calls me Kali :)",
+    "Estudei Cinema e Artes dos Media na Universidade Lusófona de Lisboa. Produzo e realizo, entre o cinema e a publicidade. E o que mais gosto é de fazer as coisas acontecer, por mais difícil que sejam.":
+      "I studied Cinema and Media Arts at Universidade Lusófona in Lisbon. I produce and direct, across film and advertising. And what I love most is making things happen, however hard they are.",
+    "Sou perfeccionista, despachada e não consigo parar quieta até as coisas estarem resolvidas. Enquanto quem está à minha volta ainda está a perceber o que aconteceu, eu já estou a meio da solução, com o que estiver à mão. E o que não estiver, vou buscar. Adoro construir coisas com as minhas próprias mãos, e é algo que tenho trazido cada vez mais para o meu trabalho.":
+      "I'm a perfectionist, quick on my feet, and I can't sit still until things are sorted. While everyone around me is still working out what just happened, I'm already halfway to the solution, with whatever is at hand. And whatever isn't, I go and get. I love building things with my own hands, and it's something I've been bringing more and more into my work.",
+    "Em pequena não me deixaram ficar no ballet, por isso passei anos na natação artística, que continua a fazer parte da minha vida. Mas o ballet nunca me saiu da cabeça, e é por isso que o vão encontrando, aqui e ali, no meu trabalho.":
+      "As a child I wasn't allowed to stay in ballet, so I spent years in artistic swimming, which is still part of my life. But ballet never left my mind, and that's why you'll find it, here and there, in my work.",
+    "Tudo a seu tempo. Mas sempre dois passos à frente": "All in good time. But always two steps ahead"
+  },
+  ru: {
+    "Produção": "Продюсирование", "Realização": "Режиссура", "Montagem": "Монтаж", "Sobre": "Обо мне", "For fun": "Для души",
+    "Ver trabalho →": "Смотреть работы →", "À procura de…": "Ищете…", "Realizadora": "Режиссёр", "1.ª Assistente de Realização": "Первый ассистент режиссёра", "Produtora": "Продюсер", "Montadora": "Монтажёр", "Assistência": "Ассистент режиссёра", "Fechar": "Закрыть", "Lisboa": "Лиссабон", "Início": "Главная",
+    "Curta-metragem": "Короткометражный фильм", "Publicidade": "Реклама", "Videoclipe": "Музыкальный клип", "Piloto de série": "Пилот сериала",
+    "Evento": "Мероприятие", "Documentário": "Документальный фильм", "Retrato": "Портрет",
+    "Direção de arte": "Арт-дирекция", "Anotação": "Скрипт-супервайзер", "Assistência de realização": "Ассистент режиссёра",
+    "Coordenação de produção": "Координатор производства", "Produção & Showrunner": "Продюсер и шоураннер",
+    "Produtora da Equipa Audiovisual": "Продюсер аудиовизуальной команды", "Montagem & Legendagem": "Монтаж и субтитры",
+    "Ver mais →": "Подробнее →", "Ver trailer →": "Смотреть трейлер →", "Ver trailer": "Смотреть трейлер", "Ver filme": "Смотреть фильм",
+    "Em breve": "Скоро", "Copiar": "Копировать", "Copiado": "Скопировано", "Selecionado": "Выделено", "Email": "Почта",
+    "Atualmente no circuito de festivais": "Сейчас на фестивалях",
+    "Atualmente em circuito de festivais": "Сейчас на фестивалях",
+    "Com Lagosta Tranquina": "Совместно с Lagosta Tranquina",
+    "Sinopse, ficha técnica e link para o filme por adicionar": "Синопсис, титры и ссылка на фильм появятся позже",
+    "Menção honrosa, Ensaio Nacional, 31.º Caminhos do Cinema Português, Coimbra 2025": "Почётное упоминание, национальный конкурс эссе, 31-й фестиваль Caminhos do Cinema Português, Коимбра, 2025",
+    "Departamentos": "Разделы", "Escolher área de trabalho": "Выберите направление", "Fotografias de rodagem": "Фотографии со съёмок",
+    "Olá, sou a Margarida Kalinichenko, mas toda a gente me chama Kali :)": "Привет, я Маргарида Калиниченко, но все зовут меня Кали :)",
+    "Estudei Cinema e Artes dos Media na Universidade Lusófona de Lisboa. Produzo e realizo, entre o cinema e a publicidade. E o que mais gosto é de fazer as coisas acontecer, por mais difícil que sejam.":
+      "Я изучала кино и медиаискусство в Университете Лузофона в Лиссабоне. Я продюсирую и снимаю — в кино и в рекламе. И больше всего люблю воплощать задуманное в жизнь, как бы сложно это ни было.",
+    "Sou perfeccionista, despachada e não consigo parar quieta até as coisas estarem resolvidas. Enquanto quem está à minha volta ainda está a perceber o que aconteceu, eu já estou a meio da solução, com o que estiver à mão. E o que não estiver, vou buscar. Adoro construir coisas com as minhas próprias mãos, e é algo que tenho trazido cada vez mais para o meu trabalho.":
+      "Я перфекционистка, быстро соображаю и не могу успокоиться, пока всё не решено. Пока окружающие ещё пытаются понять, что произошло, я уже на полпути к решению — с тем, что есть под рукой. А чего нет, то достану. Я люблю делать вещи своими руками и всё чаще привношу это в свою работу.",
+    "Em pequena não me deixaram ficar no ballet, por isso passei anos na natação artística, que continua a fazer parte da minha vida. Mas o ballet nunca me saiu da cabeça, e é por isso que o vão encontrando, aqui e ali, no meu trabalho.":
+      "В детстве мне не дали остаться в балете, поэтому я много лет занималась артистическим плаванием, которое до сих пор остаётся частью моей жизни. Но балет так и не выходил у меня из головы — поэтому его можно встретить то тут, то там в моих работах.",
+    "Tudo a seu tempo. Mas sempre dois passos à frente": "Всему своё время. Но всегда на два шага впереди"
+  }
+};
+const NAMES_RU = { "Kali": "Кали" };
+function tr(s) { return translate(s); }
+function translate(s) {
+  if (LANG === "pt" || !s) return s;
+  const d = DICT[LANG];
+  if (d[s] != null) return d[s];
+  let m = s.match(/^Realizado e Fotografado por (.+)$/);
+  if (m) return (LANG === "en" ? "Directed and photographed by " : "Режиссура и операторская работа: ") + names(m[1]);
+  m = s.match(/^Realizado por (.+)$/);
+  if (m) return (LANG === "en" ? "Directed by " : "Режиссёр: ") + names(m[1]);
+  for (const sep of [" · ", " & "]) if (s.includes(sep)) { const parts = s.split(sep); if (parts.some(p => d[p] != null)) return parts.map(p => d[p] != null ? d[p] : p).join(sep); }
+  return s;
+}
+function names(list) {   /* "A, B e C" → "A, B and C" / "A, B и C" */
+  let out = list.replace(/ e /g, LANG === "en" ? " and " : " и ");
+  if (LANG === "ru") out = out.replace(/\bKali\b/g, NAMES_RU.Kali);
+  return out;
+}
+function translateTree(root) {
+  if (LANG === "pt" || !root) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement && /^(SCRIPT|STYLE)$/.test(n.parentElement.tagName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach(n => { const t = n.nodeValue.trim(); if (!t) return; const r = tr(t); if (r !== t) n.nodeValue = n.nodeValue.replace(t, r); });
+  root.querySelectorAll && root.querySelectorAll("[alt],[aria-label],[title]").forEach(el => ["alt", "aria-label", "title"].forEach(a => {
+    const v = el.getAttribute(a); if (v) { const r = tr(v); if (r !== v) el.setAttribute(a, r); }
+  }));
+}
+const ROLE = { prod: "Produção", real: "Realização", mont: "Montagem", arte: "Direção de arte", anot: "Anotação", ar: "Assistência de realização" };
+/* d = who directed it (for crew credits); img = still for the rectangle when available */
+const P = [
+  { y: 2026, t: "Banco BPI x RiR", with: "Com Lagosta Tranquina", f: "Evento", r: ["prod"], as: { prod: "Produtora da Equipa Audiovisual" }, instagrams: ["DaPsGqCIeWY", "DZ5VzHytdf0", "DaS_cqPNSIO"] },
+  { y: 2026, t: "CANSO “Airspace World 2026”", with: "Com Lagosta Tranquina", f: "Evento", r: ["prod"], as: { prod: "Produtora da Equipa Audiovisual" }, instagram: "DZUg0fFif3A", igWide: true },
+  { y: 2026, t: "Waiting", f: "Curta-metragem", r: ["arte"], d: "Eunice Figueiras & Vasco Souto" },
+  { y: 2026, t: "Último Canto", credit: ["Realizado por José Miguel"], f: "Curta-metragem", r: ["anot"], d: "José Miguel", clip: "media/ultimo-canto.mp4", img: "media/ultimo-canto.jpg", festival: true, noOpen: true, peekLabel: "Atualmente em circuito de festivais" },
+  { y: 2026, t: "A Noite em que Aprendi a Voar", peekLabel: { realizacao: "Atualmente em circuito de festivais" }, credit: ["Realizado por Huenu"], f: "Curta-metragem", r: ["ar", "prod", "mont"], d: "Huenu", as: { prod: "Coordenação de produção" }, clip: "media/noite-preview-2.mp4", img: "media/noite-preview-2.jpg", video: "media/noite.mp4", poster: "media/noite.jpg", sound: true, festival: true },
+  { y: 2026, t: "Spot Nacional 2026 Lusófona", credit: ["Realizado por João Severo"], f: "Publicidade", r: ["anot"], d: "João Severo", clip: "media/spot-lusofona.mp4", youtube: "zn14jGFPtIQ" },
+  { y: 2026, t: "Em Chamas", img: "media/em-chamas.jpg", credit: ["Realizado por Ármik Israyelyan"], f: "Curta-metragem", r: ["anot"], d: "Ármik Israyelyan", festival: true, noOpen: true, peekLabel: "Atualmente em circuito de festivais" },
+  { y: 2025, t: "CANSO “Airspace World 2025”", with: "Com Lagosta Tranquina", f: "Evento", r: ["prod"], as: { prod: "Produtora da Equipa Audiovisual" }, instagram: "DJ9iX6gMl15", igWide: true },
+  { y: 2025, t: "Lote 28", credit: ["Realizado por Afonso Matos e Pedro Fuscas"], f: "Piloto de série", r: ["prod"], as: { prod: "Produção & Showrunner" }, youtube: "wpmgNHWvtc8", clip: "media/lote28.mp4", img: "media/lote28.jpg" },
+  { y: 2025, t: "Chulé", f: "Publicidade", r: ["prod", "real"], clip: "media/chule.mp4", img: "media/chule.jpg",
+    credit: ["Realizado por Kali"],
+    youtube: "HF8i05qGSTA" },
+  { y: 2025, t: "Victoria Leuca – Só", credit: ["Realizado e Fotografado por João Alves, João Viana e Vasco Souto"], f: "Videoclipe", r: ["prod"], clip: "media/so.mp4", img: "media/so.jpg", youtube: "cEUa3SJD_sw" },
+  { y: 2025, t: "A Hora do Chico", peekLabel: "Atualmente em circuito de festivais", credit: ["Realizado por João Severo e Rafael Sá Carneiro"], f: "Curta-metragem", r: ["anot"], d: "João Severo & Rafael Sá Carneiro", youtube: "Bvn0W4VuJ1U", clip: "media/hora-chico-2.mp4", img: "media/hora-chico-2.jpg", festival: true },
+  { y: 2025, t: "Bye Bye Bacchus", credit: ["Realizado por Kali e Vasco Souto"], f: "Curta-metragem", r: ["real", "mont"], clip: "media/bacchus.mp4", img: "media/bacchus.jpg", noMore: true,
+    note: "Atualmente no circuito de festivais", trailer: "", youtube: "gkFoigKYY_o", youtubeLabel: "Ver trailer",
+    laurel: { src: "media/louro-31ccp.png", alt: "Menção honrosa, Ensaio Nacional, 31.º Caminhos do Cinema Português, Coimbra 2025" } },
+  /* (escondido por agora) { y: 2025, t: "A Quinta da Lage", f: "Documentário", r: ["mont"] }, */
+  { y: 2025, t: "Eugénio de Andrade", f: "Documentário", r: ["mont"] },
+  { y: 2025, t: "Reflection", f: "Documentário", r: ["mont"], as: { mont: "Montagem & Legendagem" } },
+  { y: 2025, t: "Ai, o Pão!", f: "Retrato", r: ["arte"], d: "Vasco Souto" },
+  /* (escondido por agora) { y: 2024, t: "Zé Zen", f: "Documentário", r: ["mont"] }, */
+  /* (escondido por agora) { y: 2024, t: "Tyulpany", f: "Documentário", r: ["mont"] }, */
+  { y: 2024, t: "Pirouetts", f: "Retrato", r: ["real"], clip: "media/bailarina.mp4", img: "media/bailarina-poster.jpg", tag: "Em breve" }
+];
+const PAGES = {
+  producao:   { title: "Produção",   main: "prod", tableOnly: true, crewTitle: "", tableNarrow: true },
+  montagem:   { title: "Montagem",   main: "mont", tableOnly: true, crewTitle: "", tableNarrow: true },
+  assistencia: { title: "Assistência de realização", main: "ar", tableOnly: true, crewTitle: "", tableNarrow: true },
+  realizacao: { title: "Realização", main: "real", full: true, crew: ["ar", "anot"], crewTitle: "", tableNarrow: true }
+};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const has = k => p => p.r.includes(k);
+
+const label = (p, k) => (p.as && p.as[k]) || ROLE[k];
+function slide(p, k) {
+  const pic = p.clip ? `<video src="${esc(p.clip)}"${p.img ? ` poster="${esc(p.img)}"` : ""} muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>`
+    : p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy">` : `<span class="ph" aria-hidden="true"></span>`;
+  const extra = (p.laurel ? `<img class="laurel" src="${esc(p.laurel.src)}" alt="${esc(p.laurel.alt)}" width="758" height="688">` : "")
+    + (p.tag ? `<span class="slide-tag">${esc(p.tag)}</span>` : "")
+    + (p.tag || p.noMore ? "" : `<div class="slide-note"><button type="button" class="more" data-i="${P.indexOf(p)}" data-k="${k}">Ver mais →</button></div>`)
+    + (p.note ? `<div class="slide-note"><span>${esc(p.note)}</span>${p.trailer
+        ? `<a href="${esc(p.trailer)}" target="_blank" rel="noopener">Ver trailer →</a>`
+        : `<button type="button" class="more" data-i="${P.indexOf(p)}" data-k="${k}">Ver trailer →</button>`}</div>` : "");
+  return `<article class="slide">${pic}${extra}<div class="slide-cap"><h2>${esc(p.t)}</h2>
+    <p><span>${esc(p.f)} · ${esc(label(p, k))}</span><span class="yr-col"><span class="yr">${p.y}</span></span></p></div></article>`;
+}
+function card(p, k) {
+  const roles = label(p, k);
+  const pic = p.clip ? `<video src="${esc(p.clip)}"${p.img ? ` poster="${esc(p.img)}"` : ""} muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>`
+    : p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy">` : `<span class="ph" aria-hidden="true">${esc(p.t)}</span>`;
+  const extra = (p.laurel ? `<img class="laurel sm" src="${esc(p.laurel.src)}" alt="${esc(p.laurel.alt)}" width="758" height="688">` : "")
+    + (p.tag ? `<span class="slide-tag sm">${esc(p.tag)}</span>` : "");
+  return `<article class="card"><div class="frame">${pic}${extra}</div>
+    <div class="meta"><span class="t">${esc(p.t)}</span><span class="y">${p.y}</span></div>
+    <div class="sub">${esc(p.f)} · ${esc(roles)}</div></article>`;
+}
+function table(title, rows, keys) {
+  if (!rows.length) return "";
+  const tr = rows.map((p, i) => `<tr data-i="${P.indexOf(p)}" data-k="${(p.r.find(k => !keys || keys.includes(k))) || ""}" tabindex="0"${p.noOpen ? ' class="no-open"' : ` role="button" aria-label="Abrir ${esc(p.t)}"`}><td class="n">${String(i + 1).padStart(2, "0")}</td><td>${esc(p.t)}</td><td>${esc(p.r.filter(k => !keys || keys.includes(k)).map(k => label(p, k)).join(" & "))}</td><td>${esc(p.f || "—")}</td><td class="y">${p.y}</td></tr>`).join("");
+  return `<div class="credits-side">${title ? `<h2>${esc(title)}</h2>` : ""}</div><div class="tbl"><table><colgroup><col class="c-n"><col><col class="c-r"><col class="c-d"><col class="c-y"></colgroup>
+    <tbody>${tr}</tbody></table></div>`;
+}
+for (const [id, cfg] of Object.entries(PAGES)) {
+  /* p.row = pages where a project is listed in the table instead of as a big panel */
+  const inRow = p => cfg.tableOnly ? p.r.includes(cfg.main) : (p.row || []).includes(cfg.main);
+  const main = P.filter(p => has(cfg.main)(p) && !inRow(p));
+  const keys = [...(cfg.crew || []), cfg.main];
+  const crew = P.filter(p => (cfg.crew && cfg.crew.some(k => p.r.includes(k))) || inRow(p));
+  const n = main.length + crew.length;
+  document.getElementById(id).innerHTML = `
+    <h1 class="sr-only" id="h-${cfg.main}">${esc(cfg.title)}</h1>
+    ${cfg.soon ? `<div class="soon-space"></div><div class="soon">Em breve</div>` : cfg.reel ? reelMarkup() : !main.length ? "" : cfg.full ? `<div class="slides">${main.map(p => slide(p, cfg.main)).join("")}</div>` : `<div class="cards">${main.map(p => card(p, cfg.main)).join("")}</div>`}
+    ${crew.length && !cfg.soon ? `<div class="credits${cfg.tableNarrow ? " narrow" : ""}">${table(cfg.crewTitle, crew, keys)}</div>` : ""}`;
+}
+
+/* ---- Montagem: one interactive showreel made of every edited project ----
+   each chapter plays a project's excerpt (p.clip, or p.reel = { src, from, to } for a cut of one long reel);
+   p.trailer / p.film add "Ver trailer" / "Ver filme" buttons for that chapter */
+function reelMarkup() {
+  return `<div class="reel" id="reel">
+    <video id="reel-v" muted playsinline preload="auto" aria-hidden="true"></video>
+    <div class="reel-ph" id="reel-ph" hidden><span id="reel-ph-t" hidden></span><small>Excerto por adicionar</small></div>
+    <button type="button" class="reel-hit" id="reel-hit" aria-label="Pausar ou continuar o showreel"></button>
+    <div class="reel-state" id="reel-state" aria-hidden="true">Pausa</div>
+    <div class="reel-top"><span class="reel-count" id="reel-count"></span><button type="button" id="reel-sound" aria-pressed="false">Som: não</button></div>
+    <div class="reel-cap">
+      <div class="reel-cap-l"><h2 id="reel-t"></h2><p id="reel-meta"></p></div>
+      <div class="reel-btns" id="reel-btns"></div>
+    </div>
+    <div class="reel-bar" id="reel-bar" role="group" aria-label="Projetos no showreel"></div>
+  </div>`;
+}
+
+/* ---- For fun: two loose columns of moving tiles; a tile opens the project ---- */
+const FUN = [
+  { t: "Flores", sub: "Tinta sobre papel", video: "media/flores-loop.mp4", poster: "media/flores-loop.jpg", ratio: "4 / 5",
+    images: [
+      { src: "media/flores-obra.jpg", alt: "A folha completa coberta de flores estampadas a amarelo, azul e bordeaux", w: 860, h: 1222 },
+      { src: "media/flores-det1.jpg", alt: "Pormenor de várias flores, com a textura da tinta", w: 560, h: 560 },
+      { src: "media/flores-det2.jpg", alt: "Pormenor de flores amarelas e bordeaux no canto da folha", w: 560, h: 560 }
+    ] },
+  { slot: true, ratio: "1 / 1" },
+  { slot: true, ratio: "3 / 4" },
+  { slot: true, ratio: "16 / 11" }
+];
+(() => {
+  const cols = document.getElementById("ff-cols"), open = document.getElementById("ff-open");
+  const colA = document.createElement("div"), colB = document.createElement("div");
+  colA.className = "ff-col"; colB.className = "ff-col ff-col-b"; cols.append(colA, colB);
+  FUN.forEach((p, i) => {
+    const el = document.createElement(p.slot ? "div" : "button");
+    el.className = "ff-tile" + (p.slot ? " ff-slot" : ""); el.style.aspectRatio = p.ratio;
+    el.style.setProperty("--tilt", ((i * 37) % 5 - 2) * 0.4 + "deg");
+    if (p.slot) { el.setAttribute("aria-hidden", "true"); el.innerHTML = "<span>Vídeo por adicionar</span>"; }
+    else {
+      el.type = "button"; el.setAttribute("aria-label", "Abrir " + p.t);
+      el.innerHTML = `<video src="${esc(p.video)}" poster="${esc(p.poster)}" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video><span class="ff-name">${esc(p.t)}</span>`;
+      el.addEventListener("click", () => show(p));
+    }
+    (i % 2 ? colB : colA).appendChild(el);
+  });
+  function show(p) {
+    document.getElementById("ff-title").textContent = p.t;
+    document.getElementById("ff-sub").textContent = p.sub || "";
+    document.getElementById("ff-gallery").innerHTML = p.images.map(m =>
+      `<img src="${esc(m.src)}" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}" loading="lazy">`).join("");
+    if (open.hidden) history.pushState({ kaliOverlay: "ff" }, "");
+    open.hidden = false; open.scrollTop = 0; document.body.classList.add("ff-locked");
+    document.getElementById("ff-close").focus({ preventScroll: true });
+  }
+  function shut() { open.hidden = true; document.body.classList.remove("ff-locked"); }
+  function hide() { if (open.hidden) return; if (history.state && history.state.kaliOverlay === "ff") history.back(); else shut(); }
+  addEventListener("popstate", () => { if (!open.hidden) shut(); });
+  document.getElementById("ff-close").addEventListener("click", hide);
+  addEventListener("keydown", e => { if (e.key === "Escape" && !open.hidden) hide(); });
+  addEventListener("hashchange", shut);
+  window.ffPlay = on => cols.querySelectorAll("video").forEach(v => {
+    v.muted = true; if (on) { const r = v.play(); if (r && r.catch) r.catch(() => {}); } else v.pause();
+  });
+})();
+
+const garden = (() => {
+  const v = document.getElementById("garden");
+  v.muted = true; v.defaultMuted = true; v.playsInline = true;
+  v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
+  let on = false;
+  const tryPlay = () => { if (!on || !v.paused) return; const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  ["loadedmetadata", "canplay", "canplaythrough"].forEach(e => v.addEventListener(e, tryPlay));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) tryPlay(); });
+  addEventListener("pageshow", tryPlay); addEventListener("focus", tryPlay);
+  /* some phones (e.g. Low Power Mode) block autoplay until the first touch: start on any interaction */
+  ["pointerdown", "touchstart", "keydown", "scroll", "wheel"].forEach(e => addEventListener(e, tryPlay, { passive: true }));
+  /* keep nudging for the first seconds in case the browser was not ready yet */
+  let tries = 0; const nudge = setInterval(() => { tryPlay(); if (++tries > 20 || !v.paused) clearInterval(nudge); }, 500);
+  return {
+    start() { on = true; v.hidden = false; tryPlay(); },
+    stop() { on = false; v.pause(); v.hidden = true; }
+  };
+})();
+
+const views = [...document.querySelectorAll("[data-view]")];
+
+const swb = document.getElementById("seework"), swm = document.getElementById("seework-menu");
+function setChoose(open) {
+  swb.setAttribute("aria-expanded", String(open)); swm.hidden = !open;
+  document.body.classList.toggle("choosing", open);
+  if (open) swm.querySelector("a").focus({ preventScroll: true, focusVisible: false }); else if (document.activeElement && swm.contains(document.activeElement)) swb.focus({ preventScroll: true });
+}
+function closeChoose() { if (location.hash === "#ver") history.replaceState(null, "", "#inicio"); setChoose(false); }
+swb.addEventListener("click", () => { if (swb.getAttribute("aria-expanded") === "true") closeChoose(); else location.hash = "ver"; });
+document.getElementById("seework-close").addEventListener("click", closeChoose);
+swm.addEventListener("click", e => { if (e.target === swm) closeChoose(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && !swm.hidden) closeChoose(); });
+
+function route() {
+  let id = (location.hash || "").replace("#", "");
+  const choosing = id === "ver";                     /* home with the three departments open */
+  if (choosing) id = "inicio";
+  if (id === "trabalho") id = "producao";
+  if (id === "oficina") id = "forfun";
+  if (id === "forfun") id = "inicio";
+  /* montagem visible again */              /* HIDE_MONTAGEM: page hidden for now */               /* HIDE_FORFUN: page hidden for now */
+  if (!views.some(v => v.id === id)) id = "inicio";
+  swb.setAttribute("aria-expanded", "false"); swm.hidden = true; document.body.classList.remove("choosing");
+  views.forEach(v => v.hidden = v.id !== id);
+  if (choosing) setChoose(true);
+  const home = id === "inicio";
+  document.body.classList.toggle("is-home", home);
+  if (home) { requestAnimationFrame(() => { if (typeof alignK === "function") alignK(); }); garden.start(); } else { garden.stop(); }
+  if (window.ffPlay) window.ffPlay(id === "forfun");
+  if (window.reelActive) window.reelActive(id === "montagem");
+  requestAnimationFrame(() => window.fitAll && window.fitAll());
+  /* play the project videos of the page being shown, pause the rest */
+  document.querySelectorAll(".page[id] .cards video, .page[id] .slides video").forEach(v => {
+    v.muted = true;
+    if (v.closest(".page").id === id) { const r = v.play(); if (r && r.catch) r.catch(() => {}); } else v.pause();
+  });
+  document.querySelectorAll("header nav a").forEach(a => {
+    if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  const names = { producao: "Produção", montagem: "Montagem", assistencia: "Assistência de realização", realizacao: "Realização", forfun: "For fun", sobre: "Sobre" };
+  document.title = home ? "Kalinichenko" : tr(names[id]) + " · Kalinichenko";
+  /* the page ids match the hash, so the browser also jumps to the section: undo that, every page opens at the top */
+  window.scrollTo(0, 0); requestAnimationFrame(() => window.scrollTo(0, 0)); setTimeout(() => window.scrollTo(0, 0), 60);
+  if (typeof setHH === "function") requestAnimationFrame(setHH);
+}
+const setHH = () => document.documentElement.style.setProperty("--hh", document.querySelector("header").offsetHeight + "px");
+addEventListener("resize", setHH);
+addEventListener("hashchange", route);
+addEventListener("resize", () => window.__igFit && window.__igFit());
+/* clicking the section you're already on (or KALI) also takes you back to the top */
+document.querySelectorAll('header a[href^="#"]').forEach(a => a.addEventListener("click", () => {
+  if (a.getAttribute("href") === location.hash) { window.scrollTo(0, 0); }
+}));
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+addEventListener("load", () => { if (location.hash && scrollY < 200) window.scrollTo(0, 0); });   /* only undo the browser's own jump, never a scroll the visitor already made */
+route(); setHH(); requestAnimationFrame(setHH);
+
+/* frame the line under the name with the actual ink edges of K and O */
+const sn = document.querySelector(".home .surname"), hr = document.querySelector(".home-roles");
+const hl = document.querySelector(".home-line"), nb = document.querySelector(".namebox");
+const cv = document.createElement("canvas").getContext("2d");
+const fontOf = el => { const c = getComputedStyle(el); return `${c.fontStyle} ${c.fontWeight} ${c.fontSize} ${c.fontFamily}`; };
+function charRect(el, i) {
+  const node = el.firstChild, r = document.createRange();
+  r.setStart(node, i); r.setEnd(node, i + 1); return r.getBoundingClientRect();
+}
+/* real ink extent of one glyph, found by drawing it and scanning pixels
+   (canvas text metrics under-report some side bearings) */
+function ink(ch, font, sizePx) {
+  const pad = Math.ceil(sizePx), W = Math.ceil(sizePx * 3), H = Math.ceil(sizePx * 2);
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d", { willReadFrequently: true });
+  x.font = font; x.textBaseline = "middle"; x.fillStyle = "#000";
+  x.fillText(ch, pad, H / 2);
+  const d = x.getImageData(0, 0, W, H).data;
+  let lo = -1, hi = -1;
+  for (let col = 0; col < W; col++) {
+    for (let row = 0; row < H; row++) { if (d[(row * W + col) * 4 + 3] > 40) { if (lo < 0) lo = col; hi = col + 1; break; } }
+  }
+  const adv = x.measureText(ch).width;
+  return lo < 0 ? { lsb: 0, rsb: 0 } : { lsb: lo - pad, rsb: (pad + adv) - hi };
+}
+function alignK() {
+  if (sn.offsetParent === null) return;               // home hidden
+  const txt = sn.firstChild.textContent;
+  const sF = fontOf(sn), sS = parseFloat(getComputedStyle(sn).fontSize);
+  const k = ink(txt[0], sF, sS), o = ink(txt[txt.length - 1], sF, sS);
+  const oR = charRect(sn, txt.length - 1);
+  const inkLeft = charRect(sn, 0).left + k.lsb;
+  cv.font = sF;
+  const inkRight = oR.left + cv.measureText(txt[txt.length - 1]).width - o.rsb;
+  const rF = fontOf(hr), rS = parseFloat(getComputedStyle(hr).fontSize);
+  const p = ink(hr.textContent.trim()[0], rF, rS);
+  const bF = fontOf(swb), bS = parseFloat(getComputedStyle(swb).fontSize);
+  const arTxt = swb.textContent.trim(), ar = ink(arTxt[arTxt.length - 1], bF, bS);
+  const box = nb.getBoundingClientRect();
+  hl.style.paddingLeft = Math.max(0, (inkLeft - box.left) - p.lsb) + "px";
+  hl.style.paddingRight = Math.max(0, (box.right - inkRight) - ar.rsb) + "px";
+}
+alignK();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignK);
+addEventListener("resize", alignK);
+
+/* hover a crew row on desktop: a moment of that project fills the screen behind the list.
+   add clip: "media/....mp4" (or img) to a project to show it; until then a quiet placeholder */
+(() => {
+  const peek = document.getElementById("peek"), fine = matchMedia("(hover: hover) and (min-width: 900px)");
+  let cur = null;
+  function on(tr, auto) {
+    if (!fine.matches && !auto) return;
+    const p = P[+tr.dataset.i]; if (!p) return;
+    const box = tr.closest(".credits");
+    box.classList.add("peeking"); box.querySelectorAll("tr.on").forEach(r => r.classList.remove("on")); tr.classList.add("on");
+    if (cur !== p) {
+      cur = p;
+      peek.innerHTML = p.clip ? `<video src="${esc(p.clip)}" muted loop playsinline autoplay></video>`
+        : p.img ? `<img src="${esc(p.img)}" alt="">`
+        : "";   /* no footage yet: plain black */
+      /* peekLabel: text for every table, or { pageId: text } for some pages only */
+      const pl = typeof p.peekLabel === "string" ? p.peekLabel : (p.peekLabel || {})[(tr.closest(".page") || {}).id];
+      if (pl) peek.insertAdjacentHTML("beforeend", `<span class="peek-label">${esc(translate(pl))}</span>`);
+      place(box);
+      const v = peek.querySelector("video"); if (v) { v.muted = true; const r = v.play(); if (r && r.catch) r.catch(() => {}); }
+    }
+    peek.classList.add("on"); document.body.classList.add("peeking");
+  }
+  function place(box) {   /* label level with the middle of the table */
+    const lab = peek.querySelector(".peek-label"), tb = box && box.querySelector(".tbl");
+    if (!lab || !tb) return;
+    const r = tb.getBoundingClientRect();
+    if (fine.matches) { lab.style.top = (r.top + r.height / 2) + "px"; lab.style.transform = ""; }
+    else { lab.style.top = (r.bottom + 22) + "px"; lab.style.transform = "none"; }   /* phones: just under the table */
+  }
+  function off(box) {
+    box.classList.remove("peeking"); box.querySelectorAll("tr.on").forEach(r => r.classList.remove("on"));
+    peek.classList.remove("on"); document.body.classList.remove("peeking");
+    const v = peek.querySelector("video"); if (v) v.pause(); cur = null;
+  }
+  document.querySelectorAll(".credits tbody tr").forEach(tr => {
+    tr.addEventListener("mouseenter", () => on(tr)); tr.addEventListener("focus", () => on(tr));
+  });
+  document.querySelectorAll(".credits tbody").forEach(tb => {
+    const box = tb.closest(".credits");
+    tb.addEventListener("mouseleave", () => off(box));
+    tb.addEventListener("focusout", e => { if (!tb.contains(e.relatedTarget)) off(box); });
+  });
+  addEventListener("hashchange", () => document.querySelectorAll(".credits").forEach(off));
+
+  /* phones / touch: no hover, so the rows take turns by themselves, one every 3.5 seconds,
+     while the table is on screen; the chosen title stays white and its footage fills the background */
+  let timer = 0, live = null, k = 0;
+  function stop() { clearInterval(timer); timer = 0; if (live) off(live); live = null; }
+  function start(box) {
+    if (fine.matches || live === box) return;
+    stop(); live = box; k = 0;
+    const rows = [...box.querySelectorAll("tbody tr")]; if (!rows.length) return;
+    const step = () => { if (!document.body.contains(box) || box.offsetParent === null) return stop(); on(rows[k % rows.length], true); k++; };
+    step(); timer = setInterval(step, 3500);
+  }
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting && e.intersectionRatio > 0.5) start(e.target);
+    else if (live === e.target) stop();
+  }), { threshold: [0, 0.5, 0.75] });
+  document.querySelectorAll(".credits").forEach(b => io.observe(b));
+  addEventListener("hashchange", stop);
+  addEventListener("scroll", () => { if (live) place(live); }, { passive: true });
+  fine.addEventListener && fine.addEventListener("change", stop);
+})();
+
+(() => {
+  const root = document.getElementById("reel"); if (!root) return;
+  const v = document.getElementById("reel-v"), ph = document.getElementById("reel-ph");
+  const bar = document.getElementById("reel-bar"), state = document.getElementById("reel-state");
+  const PH_DUR = 4;                                   // seconds a chapter without footage stays on screen
+  const ch = P.filter(p => p.r.includes("mont")).map(p => {
+    const r = p.reel || (p.clip ? { src: p.clip } : null);
+    return { p, src: r && r.src, from: (r && r.from) || 0, to: r && r.to, dur: r ? null : PH_DUR };
+  });
+  let i = 0, paused = false, phStart = 0, phElapsed = 0, raf = 0, active = false;
+  bar.innerHTML = ch.map((c, k) => `<button type="button" class="seg" data-k="${k}" aria-label="${esc(c.p.t)}"><i></i></button>`).join("");
+  const segs = [...bar.children];
+  const durOf = c => c.dur || ((c.to || v.duration || 6) - c.from);
+  function paint(k) {
+    const c = ch[k], p = c.p;
+    document.getElementById("reel-t").textContent = p.t;
+    document.getElementById("reel-meta").textContent = [p.f, label(p, "mont"), p.y].join(" · ");
+    requestAnimationFrame(() => window.fitAll && window.fitAll());
+    document.getElementById("reel-count").textContent = String(k + 1).padStart(2, "0") + " / " + String(ch.length).padStart(2, "0");
+    const b = [];
+    if (p.trailer) b.push(`<a href="${esc(p.trailer)}" target="_blank" rel="noopener">Ver trailer →</a>`);
+    if (p.film) b.push(`<a href="${esc(p.film)}" target="_blank" rel="noopener">Ver filme →</a>`);
+    if (p.youtube && !p.trailer) b.push(`<button type="button" class="more" data-i="${P.indexOf(p)}" data-k="mont">${esc(p.youtubeLabel || "Ver filme")} →</button>`);
+    document.getElementById("reel-btns").innerHTML = b.join("");
+    segs.forEach((s, j) => { s.classList.toggle("done", j < k); s.classList.toggle("on", j === k); if (j !== k) s.firstChild.style.width = j < k ? "100%" : "0"; });
+  }
+  function go(k) {
+    i = (k + ch.length) % ch.length; const c = ch[i];
+    paint(i);
+    if (c.src) {
+      ph.hidden = true; v.hidden = false;
+      const start = () => { try { v.currentTime = c.from; } catch (e) {} if (!paused) play(); };
+      if (!v.src.endsWith(c.src)) { v.src = c.src; v.addEventListener("loadedmetadata", start, { once: true }); } else start();
+    } else {
+      v.pause(); v.hidden = true; ph.hidden = false;
+      document.getElementById("reel-ph-t").textContent = c.p.t; phElapsed = 0; phStart = performance.now();
+    }
+  }
+  function play() { v.muted = !sound; const r = v.play(); if (r && r.catch) r.catch(() => {}); }
+  function tick(now) {
+    if (!active) return;
+    const c = ch[i];
+    let t;
+    if (c.src) {
+      t = (v.currentTime - c.from) / durOf(c);
+      if ((c.to && v.currentTime >= c.to) || v.ended) { go(i + 1); }
+    } else {
+      const el = paused ? phElapsed : phElapsed + (now - phStart) / 1000;
+      t = el / c.dur;
+      if (t >= 1) go(i + 1);
+    }
+    if (segs[i]) segs[i].firstChild.style.width = Math.max(0, Math.min(1, t || 0)) * 100 + "%";
+    raf = requestAnimationFrame(tick);
+  }
+  function setPaused(x) {
+    const c = ch[i];
+    if (!c.src) { if (x && !paused) phElapsed += (performance.now() - phStart) / 1000; if (!x && paused) phStart = performance.now(); }
+    paused = x; root.classList.toggle("paused", x);
+    state.textContent = x ? "Pausa" : "";
+    if (c.src) { x ? v.pause() : play(); }
+  }
+  let sound = false;
+  document.getElementById("reel-sound").addEventListener("click", e => {
+    sound = !sound; v.muted = !sound; e.currentTarget.textContent = "Som: " + (sound ? "sim" : "não");
+    e.currentTarget.setAttribute("aria-pressed", String(sound));
+  });
+  document.getElementById("reel-hit").addEventListener("click", () => setPaused(!paused));
+  bar.addEventListener("click", e => { const b = e.target.closest(".seg"); if (b) go(+b.dataset.k); });
+  addEventListener("keydown", e => {
+    if (!active || e.target.closest("input, textarea")) return;
+    if (e.key === " ") { e.preventDefault(); setPaused(!paused); }
+    if (e.key === "ArrowRight") go(i + 1);
+    if (e.key === "ArrowLeft") go(i - 1);
+  });
+  window.reelActive = on => {
+    active = on; cancelAnimationFrame(raf);
+    if (on) { go(i); raf = requestAnimationFrame(tick); }
+    else v.pause();
+  };
+})();
+
+/* keep big titles on one line: shrink the font until the text fits its box */
+function fitLine(el) {
+  if (!el || !el.offsetParent) return;
+  el.style.fontSize = "";
+  const box = el.id === "proj-t" ? el.clientWidth : (el.parentElement.clientWidth || el.clientWidth);
+  const w = el.scrollWidth;
+  if (w > box && box > 0) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * box / w * 0.98) + "px";
+}
+const fitAll = () => document.querySelectorAll(".slide-cap h2, .reel-cap h2, #proj-t").forEach(fitLine);
+addEventListener("resize", fitAll);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+window.fitAll = fitAll;
+
+/* "Ver mais" on the full-screen panels opens the project */
+(() => {
+  const box = document.getElementById("proj"), media = document.getElementById("proj-media");
+  function open(p, k) {
+    document.getElementById("proj-t").textContent = p.t;
+    requestAnimationFrame(() => fitLine(document.getElementById("proj-t"))); setTimeout(() => fitLine(document.getElementById("proj-t")), 60);
+    document.getElementById("proj-meta").innerHTML = [p.f, label(p, k), p.with, p.y].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join("")   /* p.with: partner, right after the role */
+      + (p.festival ? `<span class="fest">Atualmente no circuito de festivais</span>` : "");
+    media.classList.toggle("ig", !!p.instagram && !p.youtube);
+    media.classList.toggle("igw", !!p.igWide);
+    media.style.height = "";
+    if (p.igWide) { const fit = () => { if (media.classList.contains("igw")) media.style.height = Math.round(media.clientWidth * 9 / 16 + 56) + "px"; }; requestAnimationFrame(fit); window.__igFit = fit; }
+    if (p.instagrams) { const fit = () => media.querySelectorAll(".igc").forEach(c => c.style.height = Math.floor(c.clientWidth * 1.25 + 52) + "px"); requestAnimationFrame(fit); window.__igFit = fit; }   /* 4:5 video under a 54px bar */
+    media.classList.toggle("igs", !!p.instagrams);   /* several reels side by side */   /* vertical reel instead of a 16:9 frame */
+    media.innerHTML = p.instagrams
+      ? p.instagrams.map(id => `<div class="igc"><iframe src="https://www.instagram.com/reel/${encodeURIComponent(id)}/embed/" title="${esc(p.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" scrolling="no"></iframe></div>`).join("")
+      : p.instagram && !p.youtube
+      ? `<iframe src="https://www.instagram.com/reel/${encodeURIComponent(p.instagram)}/embed/" title="${esc(p.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" scrolling="no"></iframe>`
+      : p.youtube
+      ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(p.youtube)}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="${esc(p.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`
+      : p.video || p.clip ? `<video src="${esc(p.video || p.clip)}"${p.poster || p.img ? ` poster="${esc(p.poster || p.img)}"` : ""}${p.sound ? "" : " muted loop"} playsinline autoplay controls></video>`
+      : p.img ? `<img src="${esc(p.img)}" alt="">` : "";
+    if (p.film) media.insertAdjacentHTML("beforeend",
+      `<a class="watch" href="${esc(p.film)}" target="_blank" rel="noopener"><span class="play" aria-hidden="true"></span>Ver o filme${p.filmWhere ? " no " + esc(p.filmWhere) : ""} ↗</a>`);
+    /* credit: [left, right] lines under the video */
+    const cr = document.getElementById("proj-credit");
+    cr.hidden = !p.credit;
+    document.getElementById("proj-cl").textContent = p.credit ? p.credit[0] || "" : "";
+    document.getElementById("proj-cr").textContent = p.credit ? p.credit[1] || "" : "";
+    document.getElementById("proj-note").hidden = !!(p.film || p.youtube || p.instagram || p.instagrams || p.sound);
+    translateTree(box);
+    const v = media.querySelector("video"); if (v) { v.muted = !p.sound; const r = v.play(); if (r && r.catch) r.catch(() => { v.muted = true; v.play().catch(() => {}); }); }
+    if (box.hidden) history.pushState({ kaliOverlay: "proj" }, "");   /* back arrow closes the project instead of leaving the page */
+    box.hidden = false; box.scrollTop = 0; document.body.classList.add("proj-on");
+    document.getElementById("proj-close").focus({ preventScroll: true, focusVisible: false });
+  }
+  function shut() { box.hidden = true; media.innerHTML = ""; document.body.classList.remove("proj-on"); }
+  function close() { if (box.hidden) return; if (history.state && history.state.kaliOverlay === "proj") history.back(); else shut(); }
+  addEventListener("popstate", () => { if (!box.hidden) shut(); });
+  document.addEventListener("click", e => {
+    /* "Ver mais", "Ver trailer" and a click on a row of the credits tables all open the project */
+    const b = e.target.closest(".more, .credits tbody tr[data-i]"); if (!b) return;
+    if (P[+b.dataset.i] && P[+b.dataset.i].noOpen) return;   /* noOpen: hover preview only */
+    open(P[+b.dataset.i], b.dataset.k);
+  });
+  document.addEventListener("keydown", e => {
+    const tr = e.target.closest && e.target.closest(".credits tbody tr[data-i]");
+    if (tr && !(P[+tr.dataset.i] || {}).noOpen && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(P[+tr.dataset.i], tr.dataset.k); }
+  });
+  document.getElementById("proj-close").addEventListener("click", close);
+  addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden) close(); });
+  addEventListener("hashchange", shut);
+})();
+
+document.getElementById("copy").addEventListener("click", async e => {
+  const b = e.currentTarget, m = document.getElementById("mail");
+  try { await navigator.clipboard.writeText(m.textContent); b.textContent = tr("Copiado"); }
+  catch (err) { const r = document.createRange(); r.selectNodeContents(m); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = tr("Selecionado"); }
+  setTimeout(() => b.textContent = tr("Copiar"), 1600);
+});
+
+/* Sobre: parallax, each photo moves at its own speed while scrolling (data-speed) */
+(() => {
+  const box = document.querySelector(".scatter"); if (!box) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (new URLSearchParams(location.search).has("editar")) return;   /* layout editor: no movement */
+  const imgs = [...box.children];
+  let raf = 0;
+  function tick() {
+    raf = 0;
+    if (box.offsetParent === null) return;              /* Sobre not on screen */
+    const mid = innerHeight / 2, k = innerWidth < 700 ? 0.5 : 0.45;   /* desktop: gentle, so the arrangement keeps its shape */
+    for (const im of imgs) {
+      const t = +im.dataset.t || 0, r = im.getBoundingClientRect();
+      const d = r.top - t + r.height / 2 - mid;          /* distance from the middle of the screen, without the shift */
+      if (r.bottom < -innerHeight || r.top > innerHeight * 2) continue;
+      const nt = -d * (+im.dataset.speed || 0) * k;
+      im.dataset.t = nt; im.style.transform = `translate3d(0, ${nt.toFixed(1)}px, 0)`;
+    }
+  }
+  const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  addEventListener("scroll", go, { passive: true }); addEventListener("resize", go); addEventListener("hashchange", () => setTimeout(go, 50));
+  imgs.forEach(im => im.addEventListener(im.tagName === "VIDEO" ? "loadedmetadata" : "load", go)); go();
+})();
+
+/* ---- Sobre layout editor (only with ?editar in the address): drag photos to move them,
+   drag the bottom-right corner to resize, click to bring to front; "Copiar disposição" copies the result ---- */
+(() => {
+  if (!new URLSearchParams(location.search).has("editar")) return;
+  const box = document.querySelector(".scatter"); if (!box) return;
+  const KEY = "kali-sobre-layout";
+  const items = [...box.children];
+  items.forEach(el => { el.loading = "eager"; if (el.tagName === "IMG") el.removeAttribute("loading"); });
+  const bar = document.createElement("div"); bar.className = "ed-bar";
+  bar.innerHTML = `<span>Modo de edição · arrasta para mover · canto de baixo à direita para mudar o tamanho · clica para pôr à frente</span>
+    <button type="button" data-a="del">Apagar foto selecionada</button><button type="button" data-a="copy">Copiar disposição</button><button type="button" data-a="reset">Repor</button>`;
+  document.body.appendChild(bar);
+  let z = 10;
+  const W = () => box.clientWidth;
+  function fitH() { let m = 0; items.forEach(el => m = Math.max(m, el.offsetTop + el.offsetHeight)); box.style.height = (m + 40) + "px"; }
+  function place(el, d) { el.style.left = d.x * W() / 100 + "px"; el.style.top = d.y * W() / 100 + "px"; el.style.width = d.w * W() / 100 + "px"; el.style.zIndex = d.z || 1; }
+  let sel = null;
+  function data(el) { return { hidden: el.hidden || undefined, src: el.getAttribute("src"), x: +(el.offsetLeft / W() * 100).toFixed(2), y: +(el.offsetTop / W() * 100).toFixed(2), w: +(el.offsetWidth / W() * 100).toFixed(2), z: +el.style.zIndex || 1 }; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(items.map(data))); } catch (e) {} }
+  function start() {
+    const br = box.getBoundingClientRect();
+    const first = items.map(el => { const r = el.getBoundingClientRect(); return { x: (r.left - br.left) / W() * 100, y: (r.top - br.top) / W() * 100, w: r.width / W() * 100, z: 1 }; });
+    let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+    document.body.classList.add("editing");
+    items.forEach((el, i) => { const d = (saved && saved.find(s => s.src === el.getAttribute("src"))) || first[i]; place(el, d); z = Math.max(z, d.z || 1); if (d.hidden) el.hidden = true; });
+    fitH();
+  }
+  let drag = null;
+  items.forEach(el => {
+    el.draggable = false;
+    el.addEventListener("pointermove", e => { if (drag) return; const r = el.getBoundingClientRect(); el.style.cursor = (r.right - e.clientX < 22 && r.bottom - e.clientY < 22) ? "nwse-resize" : "move"; });
+    el.addEventListener("pointerdown", e => {
+      e.preventDefault(); const r = el.getBoundingClientRect();
+      el.style.zIndex = ++z; el.setPointerCapture(e.pointerId);
+      if (sel) sel.classList.remove("ed-sel"); sel = el; el.classList.add("ed-sel");
+      drag = { el, mode: (r.right - e.clientX < 22 && r.bottom - e.clientY < 22) ? "size" : "move", x0: e.clientX, y0: e.clientY, l: el.offsetLeft, t: el.offsetTop, w: el.offsetWidth };
+    });
+    el.addEventListener("pointermove", e => {
+      if (!drag || drag.el !== el) return;
+      const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+      if (drag.mode === "move") { el.style.left = drag.l + dx + "px"; el.style.top = (drag.t + dy) + "px";   /* negative = up beside the text */ }
+      else el.style.width = Math.max(60, drag.w + dx) + "px";
+      fitH();
+    });
+    el.addEventListener("pointerup", () => { drag = null; save(); });
+  });
+  bar.addEventListener("click", async e => {
+    const a = e.target.dataset.a; if (!a) return;
+    if (a === "del") { if (sel) { sel.hidden = true; sel.classList.remove("ed-sel"); sel = null; save(); fitH(); } else { e.target.textContent = "Clica primeiro numa foto"; setTimeout(() => e.target.textContent = "Apagar foto selecionada", 1800); } return; }
+    if (a === "reset") { try { localStorage.removeItem(KEY); } catch (er) {} location.reload(); return; }
+    const txt = JSON.stringify({ width: W(), items: items.map(data) });
+    try { await navigator.clipboard.writeText(txt); e.target.textContent = "Copiado! Cola na conversa"; }
+    catch (er) { prompt("Copia isto e cola na conversa:", txt); }
+    setTimeout(() => e.target.textContent = "Copiar disposição", 2500);
+  });
+  const go = () => { if (location.hash === "#sobre") setTimeout(start, 600); };
+  addEventListener("load", go); addEventListener("hashchange", go);
+  addEventListener("resize", () => { if (!document.body.classList.contains("editing")) return; const d = items.map(data); });
+})();
+
+/* Sobre (desktop): the arrangement scales with the screen width; on very wide screens the top photos
+   would climb above the title, so the whole collage is nudged down just enough to start level with it */
+(() => {
+  const box = document.querySelector(".scatter"), head = document.getElementById("h-sobre"); if (!box || !head) return;
+  const wide = matchMedia("(min-width: 900px)");
+  function anchor() {
+    box.style.marginTop = "";
+    if (!wide.matches || box.offsetParent === null) return;
+    let min = Infinity; [...box.children].forEach(el => min = Math.min(min, el.offsetTop));
+    const top = box.getBoundingClientRect().top + scrollY + min, limit = head.getBoundingClientRect().top + scrollY;
+    if (top < limit) box.style.marginTop = (parseFloat(getComputedStyle(box).marginTop) + limit - top) + "px";
+  }
+  addEventListener("resize", anchor); addEventListener("load", anchor); addEventListener("hashchange", () => setTimeout(anchor, 80));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(anchor);
+  setTimeout(anchor, 50);
+})();
+
+/* ---- language: translate what's on the page, and the EN / PT / RU switch on the home page ---- */
+translateTree(document.body);
+(() => {
+  const home = document.getElementById("inicio"); if (!home) return;
+  const sw = document.createElement("div"); sw.className = "lang"; sw.setAttribute("role", "group"); sw.setAttribute("aria-label", "Language");
+  sw.innerHTML = LANGS.map(l => `<button type="button" data-l="${l}" aria-pressed="${l === LANG}">${l.toUpperCase()}</button>`).join("");
+  home.appendChild(sw);
+  sw.addEventListener("click", e => {
+    const l = e.target.dataset && e.target.dataset.l; if (!l || l === LANG) return;
+    try { localStorage.setItem("kali-lang", l); } catch (er) {}
+    const u = new URL(location.href); if (u.searchParams.has("lang")) { u.searchParams.delete("lang"); location.replace(u.pathname + u.search + u.hash); } else location.reload();
+  });
+})();
+</script>
+</body>
+</html>
