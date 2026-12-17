@@ -554,7 +554,7 @@ document.documentElement.lang = LANG === "pt" ? "pt-PT" : LANG;
 const DICT = {
   en: {
     "Produção": "Production", "Realização": "Direction", "Montagem": "Editing", "Sobre": "About", "For fun": "For fun",
-    "Ver trabalho →": "See work →", "Cinema": "Film", "Eventos": "Events", "Fechar": "Close", "Lisboa": "Lisbon", "Início": "Home",
+    "Ver trabalho →": "See work →", "Cinema e publicidade": "Film & advertising", "Eventos": "Events", "Fechar": "Close", "Lisboa": "Lisbon", "Início": "Home",
     "Curta-metragem": "Short film", "Publicidade": "Advertising", "Videoclipe": "Music video", "Piloto de série": "Series pilot",
     "Evento": "Event", "Documentário": "Documentary", "Retrato": "Portrait",
     "Direção de arte": "Art direction", "Anotação": "Script supervision", "Assistência de realização": "Assistant director",
@@ -579,7 +579,7 @@ const DICT = {
   },
   ru: {
     "Produção": "Продюсирование", "Realização": "Режиссура", "Montagem": "Монтаж", "Sobre": "Обо мне", "For fun": "Для души",
-    "Ver trabalho →": "Смотреть работы →", "Cinema": "Кино", "Eventos": "Мероприятия", "Fechar": "Закрыть", "Lisboa": "Лиссабон", "Início": "Главная",
+    "Ver trabalho →": "Смотреть работы →", "Cinema e publicidade": "Кино и реклама", "Eventos": "Мероприятия", "Fechar": "Закрыть", "Lisboa": "Лиссабон", "Início": "Главная",
     "Curta-metragem": "Короткометражный фильм", "Publicidade": "Реклама", "Videoclipe": "Музыкальный клип", "Piloto de série": "Пилот сериала",
     "Evento": "Мероприятие", "Documentário": "Документальный фильм", "Retrato": "Портрет",
     "Direção de arte": "Арт-дирекция", "Anotação": "Скрипт-супервайзер", "Assistência de realização": "Ассистент режиссёра",
@@ -660,7 +660,7 @@ const P = [
 ];
 const PAGES = {
   producao:   { title: "Produção",   main: "prod", tableOnly: true, crewTitle: "", tableNarrow: true,
-                split: [["Cinema", p => p.f !== "Evento"], ["Eventos", p => p.f === "Evento"]] },
+                split: [["Cinema e publicidade", p => p.f !== "Evento"], ["Eventos", p => p.f === "Evento"]] },
   montagem:   { title: "Montagem",   main: "mont", reel: true, soon: true },   /* soon: hide the showreel, show "Em breve" */
   realizacao: { title: "Realização", main: "real", full: true, crew: ["ar", "anot"], crewTitle: "", tableNarrow: true }
 };
