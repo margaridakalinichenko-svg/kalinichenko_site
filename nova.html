@@ -286,6 +286,10 @@ body:has(#realizacao:not([hidden])) { padding-bottom: 0; }
 .sr-only + .credits { margin-top: clamp(24px, 4vw, 56px); }
 .credits { margin-top: clamp(72px, 10vw, 128px); position: relative; z-index: 2; }
 .credits h2 { font: inherit; color: var(--dim); margin: 0 0 12px; }
+.tbl.split h3.grp { font: inherit; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: 0 0 10px; }
+.tbl.split table + h3.grp { margin-top: 36px; }
+@media (min-width: 900px) { .tbl.split table { table-layout: fixed !important; width: 100%; }
+  .tbl.split col.c-n { width: 2.6em !important; } .tbl.split col.c-r { width: 30% !important; } .tbl.split col.c-d { width: 18% !important; } .tbl.split col.c-y { width: 3.6em !important; } }
 
 @media (min-width: 900px) {
   /* like the cinematographer index: label on the left, the ruled list on the right */
@@ -582,7 +586,7 @@ document.documentElement.lang = LANG === "pt" ? "pt-PT" : LANG;
 const DICT = {
   en: {
     "Produção": "Production", "Realização": "Direction", "Montagem": "Editing", "Sobre": "About", "For fun": "For fun",
-    "Ver trabalho →": "See work →", "À procura de…": "Looking for…", "Realizadora": "Director", "1.ª Assistente de Realização": "1st AD", "Produtora": "Producer", "Montadora": "Editor", "Assistência": "Assistant director", "Fechar": "Close", "Lisboa": "Lisbon", "Início": "Home",
+    "Ver trabalho →": "See work →", "Cinema": "Film", "Eventos": "Events", "À procura de…": "Looking for…", "Realizadora": "Director", "1.ª Assistente de Realização": "1st AD", "Produtora": "Producer", "Montadora": "Editor", "Assistência": "Assistant director", "Fechar": "Close", "Lisboa": "Lisbon", "Início": "Home",
     "Curta-metragem": "Short film", "Publicidade": "Advertising", "Videoclipe": "Music video", "Piloto de série": "Series pilot",
     "Evento": "Event", "Documentário": "Documentary", "Retrato": "Portrait",
     "Direção de arte": "Art direction", "Anotação": "Script supervision", "Assistência de realização": "Assistant director",
@@ -607,7 +611,7 @@ const DICT = {
   },
   ru: {
     "Produção": "Продюсирование", "Realização": "Режиссура", "Montagem": "Монтаж", "Sobre": "Обо мне", "For fun": "Для души",
-    "Ver trabalho →": "Смотреть работы →", "À procura de…": "Ищете…", "Realizadora": "Режиссёр", "1.ª Assistente de Realização": "Первый ассистент режиссёра", "Produtora": "Продюсер", "Montadora": "Монтажёр", "Assistência": "Ассистент режиссёра", "Fechar": "Закрыть", "Lisboa": "Лиссабон", "Início": "Главная",
+    "Ver trabalho →": "Смотреть работы →", "Cinema": "Кино", "Eventos": "Мероприятия", "À procura de…": "Ищете…", "Realizadora": "Режиссёр", "1.ª Assistente de Realização": "Первый ассистент режиссёра", "Produtora": "Продюсер", "Montadora": "Монтажёр", "Assistência": "Ассистент режиссёра", "Fechar": "Закрыть", "Lisboa": "Лиссабон", "Início": "Главная",
     "Curta-metragem": "Короткометражный фильм", "Publicidade": "Реклама", "Videoclipe": "Музыкальный клип", "Piloto de série": "Пилот сериала",
     "Evento": "Мероприятие", "Documentário": "Документальный фильм", "Retrato": "Портрет",
     "Direção de arte": "Арт-дирекция", "Anotação": "Скрипт-супервайзер", "Assistência de realização": "Ассистент режиссёра",
@@ -687,7 +691,8 @@ const P = [
   { y: 2024, t: "Pirouettes", f: "Retrato", r: ["real"], clip: "media/bailarina.mp4", img: "media/bailarina-poster.jpg", tag: "Em breve" }
 ];
 const PAGES = {
-  producao:   { title: "Produção",   main: "prod", tableOnly: true, crewTitle: "", tableNarrow: true },
+  producao:   { title: "Produção",   main: "prod", tableOnly: true, crewTitle: "", tableNarrow: true,
+                split: [["Cinema", p => p.f !== "Evento"], ["Eventos", p => p.f === "Evento"]] },
   montagem:   { title: "Montagem",   main: "mont", tableOnly: true, crewTitle: "", tableNarrow: true },
   assistencia: { title: "Assistência de realização", main: "ar", tableOnly: true, crewTitle: "", tableNarrow: true },
   realizacao: { title: "Realização", main: "real", full: true, crew: ["ar", "anot"], crewTitle: "", tableNarrow: true }
@@ -718,8 +723,9 @@ function card(p, k) {
     <div class="meta"><span class="t">${esc(p.t)}</span><span class="y">${p.y}</span></div>
     <div class="sub">${esc(p.f)} · ${esc(roles)}</div></article>`;
 }
-function table(title, rows, keys) {
+function table(title, rows, keys, groups) {
   if (!rows.length) return "";
+  if (groups) return `<div class="credits-side"></div><div class="tbl split">${groups.map(([g, test]) => { const rs = rows.filter(test); return rs.length ? `<h3 class="grp">${esc(g)}</h3>` + table("", rs, keys).replace(/^<div class="credits-side"><\/div><div class="tbl">/, "").replace(/<\/div>\s*$/, "") : ""; }).join("")}</div>`;
   const tr = rows.map((p, i) => `<tr data-i="${P.indexOf(p)}" data-k="${(p.r.find(k => !keys || keys.includes(k))) || ""}" tabindex="0"${p.noOpen ? ' class="no-open"' : ` role="button" aria-label="Abrir ${esc(p.t)}"`}><td class="n">${String(i + 1).padStart(2, "0")}</td><td>${esc(p.t)}</td><td>${esc(p.r.filter(k => !keys || keys.includes(k)).map(k => label(p, k)).join(" & "))}</td><td>${esc(p.f || "—")}</td><td class="y">${p.y}</td></tr>`).join("");
   return `<div class="credits-side">${title ? `<h2>${esc(title)}</h2>` : ""}</div><div class="tbl"><table><colgroup><col class="c-n"><col><col class="c-r"><col class="c-d"><col class="c-y"></colgroup>
     <tbody>${tr}</tbody></table></div>`;
@@ -734,7 +740,7 @@ for (const [id, cfg] of Object.entries(PAGES)) {
   document.getElementById(id).innerHTML = `
     <h1 class="sr-only" id="h-${cfg.main}">${esc(cfg.title)}</h1>
     ${cfg.soon ? `<div class="soon-space"></div><div class="soon">Em breve</div>` : cfg.reel ? reelMarkup() : !main.length ? "" : cfg.full ? `<div class="slides">${main.map(p => slide(p, cfg.main)).join("")}</div>` : `<div class="cards">${main.map(p => card(p, cfg.main)).join("")}</div>`}
-    ${crew.length && !cfg.soon ? `<div class="credits${cfg.tableNarrow ? " narrow" : ""}">${table(cfg.crewTitle, crew, keys)}</div>` : ""}`;
+    ${crew.length && !cfg.soon ? `<div class="credits${cfg.tableNarrow ? " narrow" : ""}">${table(cfg.crewTitle, crew, keys, cfg.split)}</div>` : ""}`;
 }
 
 /* ---- Montagem: one interactive showreel made of every edited project ----
